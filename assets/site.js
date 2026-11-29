@@ -78,7 +78,7 @@
           : "Done. Your guide is ready below.";
         if (form.dataset.form === "workflow") {
           form.hidden = true;
-          var box = document.getElementById(d.plan === "workflow-design" ? "book-paid" : "book-free");
+          var box = document.getElementById("book-free");
           if (box) {
             var fr = box.querySelector("iframe"), qs = new URLSearchParams({ first_name: d.first_name || "", last_name: d.last_name || "", email: d.email || "", phone: d.phone || "" });
             fr.src = fr.dataset.src + "?" + qs.toString(); box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -92,7 +92,6 @@
   });
 
   // Workflow page: "Build it for me" links preselect the paid design session
-  try { if (new URLSearchParams(location.search).get("want") === "done-for-you") { var pd = document.querySelector('input[name="plan"][value="workflow-design"]'); if (pd) pd.checked = true; } } catch (e) {}
 
   // Guide pages: already signed up on this device? Unlock and log the guide to their contact.
   var gp = document.body.dataset.guide;
