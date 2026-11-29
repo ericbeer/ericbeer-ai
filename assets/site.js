@@ -23,9 +23,10 @@
     var tg = ["src-ericbeer-ai"];
     if (payload.type === "waitlist") tg.push("skool-waitlist");
     if (payload.type === "contact") tg.push("contact-form");
+    if (payload.type === "workflow") { tg.push("workflow-request"); tg.push("lm-ai-workflow"); if (q.want) { payload.want = q.want; tg.push("want-" + String(q.want).toLowerCase()); } if (payload.plan) tg.push("plan-" + payload.plan); }
     if (payload.guide) tg.push("lm-" + payload.guide);
     if (payload.keyword) tg.push("kw-" + String(payload.keyword).toLowerCase());
-    if (payload.type === "lead" || payload.type === "waitlist") tg.push("daily-list");
+    if (payload.type === "lead" || payload.type === "waitlist" || payload.type === "workflow") tg.push("daily-list");
     payload.tags = tg.join(", ");
     payload.submitted_at = new Date().toISOString();
     if (WEBHOOK.indexOf("http") !== 0) return Promise.reject(new Error("not-configured"));
@@ -64,20 +65,34 @@
       if (!d.first_name || !/[a-z]/i.test(d.first_name)) err = "Please add your first name.";
       else if (typo) err = "Did you mean " + typo + "?";
       else if (!validEmail(d.email || "")) err = "Please use a real email you check. Your guide link goes there.";
-      else if (form.dataset.form === "lead" && !validPhone(d.phone || "")) err = "Please add a phone number with area code.";
+      else if ((form.dataset.form === "lead" || form.dataset.form === "workflow") && !validPhone(d.phone || "")) err = "Please add a phone number with area code.";
+      else if (form.dataset.form === "workflow" && !d.company) err = "Please add your company name.";
       if (err) { msg.className = "msg err"; msg.textContent = err; return; }
       d.type = form.dataset.form; d.guide = form.dataset.guide || ""; d.sms_consent = d.sms_consent ? "yes" : "no";
       btn.disabled = true; var label = btn.textContent; btn.textContent = "One sec...";
       send(d).then(function () {
         store(false, { first_name: d.first_name, email: d.email, phone: d.phone || (known && known.phone) || "" });
         msg.className = "msg ok";
-        msg.textContent = form.dataset.form === "waitlist" ? "You're on the list, " + d.first_name + ". Watch your inbox for your founding-member price." : "Done. Your guide is ready below.";
+        msg.textContent = form.dataset.form === "waitlist" ? "You're on the list, " + d.first_name + ". Watch your inbox for your founding-member price."
+          : form.dataset.form === "workflow" ? "Thanks, " + d.first_name + ". Now pick a time for your call."
+          : "Done. Your guide is ready below.";
+        if (form.dataset.form === "workflow") {
+          form.hidden = true;
+          var box = document.getElementById(d.plan === "workflow-design" ? "book-paid" : "book-free");
+          if (box) {
+            var fr = box.querySelector("iframe"), qs = new URLSearchParams({ first_name: d.first_name || "", last_name: d.last_name || "", email: d.email || "", phone: d.phone || "" });
+            fr.src = fr.dataset.src + "?" + qs.toString(); box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
         if (form.dataset.form === "lead") { unlock(d.guide); var m = form.closest(".modal"); if (m) { m.classList.remove("open"); var tgt = document.querySelector(form.dataset.next || ""); if (tgt) location.href = tgt.getAttribute("href"); } }
       }).catch(function () {
         msg.className = "msg err"; msg.textContent = "Something went wrong on our side. Please try again in a minute.";
       }).then(function () { btn.disabled = false; btn.textContent = label; });
     });
   });
+
+  // Workflow page: "Build it for me" links preselect the paid design session
+  try { if (new URLSearchParams(location.search).get("want") === "done-for-you") { var pd = document.querySelector('input[name="plan"][value="workflow-design"]'); if (pd) pd.checked = true; } } catch (e) {}
 
   // Guide pages: already signed up on this device? Unlock and log the guide to their contact.
   var gp = document.body.dataset.guide;

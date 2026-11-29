@@ -1,0 +1,68 @@
+{
+ "key": "f696c3bddf",
+ "intro": "<p><b>How a law firm's website does intake at 9 PM, books the consultation, and only brings you in when it needs you. Every step, every prompt.</b></p><p>Built for personal injury firms, and for anyone who builds AI systems for law firms. The same chain works for any firm that books consultations from its website.</p>",
+ "free": [
+  {
+   "title": "What you need",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Piece</th><th>Use</th><th>Options</th></tr><tr><td>A workflow tool</td><td>Runs the agents and passes data between them</td><td>n8n, Make, Zapier</td></tr><tr><td>An AI model that reads photos and documents</td><td>Intake, decisions, texts, pages</td><td>Claude or ChatGPT, through the workflow tool</td></tr><tr><td>Intake CRM + texting + calendar</td><td>Contacts, case files, texts, consultations</td><td>Your legal CRM (Clio Grow, Lawmatics, Filevine) or GoHighLevel</td></tr><tr><td>E-signature</td><td>The retainer, signed on her phone</td><td>DocuSign, your CRM's e-sign</td></tr><tr><td>Your website</td><td>The upload form and FAQ pages</td><td>Any site you can add a form and pages to</td></tr></table></div><p>Fill in this block once. Every prompt below uses it.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>FIRM: <span class=\"fill\">[firm name]</span><br>PRACTICE: personal injury, car accidents<br>SERVICE AREA: <span class=\"fill\">[state and counties you take cases in]</span><br>PHONE: <span class=\"fill\">[number]</span><br>CASES WE TAKE: <span class=\"fill\">[for example: car, truck and motorcycle crashes with injuries, in our state, within the filing deadline]</span><br>CASES WE REFER OUT: <span class=\"fill\">[for example: property damage only, out of state, other practice areas]</span><br>REFERRAL PARTNER: <span class=\"fill\">[firm name and phone for cases you don't take]</span><br>TONE: warm, calm, plain English. Never promise an outcome or a case value.</div>"
+  },
+  {
+   "title": "Step 1. The upload (9 PM)",
+   "body": "<p><b>On your website:</b> \"Hurt in a crash? Send a photo.\" Fields: photos of the car, a photo of the police report or exchange form, name, mobile, and a checkbox to receive texts.</p>"
+  },
+  {
+   "title": "Step 2. The intake agent (10 seconds)",
+   "body": "<p><b>Prompt (give it the photos):</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>You are the intake assistant for <span class=\"fill\">[FIRM]</span>.<br>1. Describe the vehicle damage in one sentence.<br>2. From the report photo, pull: date, location, the other driver's insurance company if shown. Write \"unreadable\" for anything you can't read.<br>3. Ask her three questions, one text each: Were you hurt? Did you see a doctor? Has an insurance company called you?<br>Never give legal advice. Never estimate what the case is worth.<br>Return JSON: {\"damage\": \"...\", \"report\": {...}, \"unreadable\": true|false}</div>"
+  },
+  {
+   "title": "Step 3. The case agent decides which way to go",
+   "body": "<p><b>Prompt:</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Using <span class=\"fill\">[CASES WE TAKE]</span> and <span class=\"fill\">[CASES WE REFER OUT]</span>, and her answers: <span class=\"fill\">[ANSWERS]</span>,<br>pick one: STRONG (book a consultation with an attorney), NOT_A_FIT (send our guide and the referral),<br>or UNSURE (send to an attorney to review today). If unsure, always pick UNSURE.<br>Return JSON: {\"path\": \"...\", \"reason\": \"one sentence\"}</div><p><b>Not a fit:</b> text her your free \"after a crash\" guide and the referral partner's name and number.</p>"
+  },
+  {
+   "title": "Step 4. The booking agent (30 seconds)",
+   "body": "<p><b>Prompt:</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write a text from <span class=\"fill\">[FIRM]</span> to <span class=\"fill\">[FIRST NAME]</span>. Be kind: she was just in a crash.<br>Offer a free consultation at one of these times: <span class=\"fill\">[SLOTS]</span>. Under 280 characters. Add \"Reply STOP to opt out.\"</div>"
+  },
+  {
+   "title": "Step 5. Warm up",
+   "body": "<ul><li><b>Checklist:</b> see a doctor even if you feel fine, keep every receipt, don't sign anything from the other driver's insurer yet, write down what you remember.</li><li><b>The night before:</b> text a 20-second intro video from the attorney she's meeting. Record one per attorney, once.</li></ul>"
+  },
+  {
+   "title": "Step 6. Follow-up",
+   "body": "<p>If she doesn't reply, check in once a day for three days (\"Still on for tomorrow at 10?\").</p>"
+  },
+  {
+   "title": "Step 7. The case file agent",
+   "body": "<p><b>Prompt:</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Build the consultation file for the attorney from everything we have: <span class=\"fill\">[ALL DATA]</span>.<br>Sections: who she is, what happened, injuries and treatment so far, insurance contacts, documents we have, documents we still need,<br>questions the attorney should ask. Bullet points. Mark anything you're not sure of.</div>"
+  },
+  {
+   "title": "Step 8. Retainer and records",
+   "body": "<p>When she signs the retainer on her phone, open the case and request her medical records and the police report. Have an attorney or paralegal review every request before it goes out.</p>"
+  },
+  {
+   "title": "Step 9. The review agent",
+   "body": "<p>When the case closes, text: \"How did we do? Reply with a number from 1 to 5.\" 4 or 5 gets your Google review link. 1 to 3 goes to you first (see below).</p>"
+  },
+  {
+   "title": "Step 10. Get found: strategy, writer and compliance agents",
+   "body": "<p><b>Strategy prompt (give it the consultation transcript and your page list):</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>List the questions she asked in this consultation that our website doesn't answer: <span class=\"fill\">[TRANSCRIPT]</span>, <span class=\"fill\">[PAGE LIST]</span>.<br>Return the 2 most common ones in her own words.</div><p><b>Writer prompt:</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write an FAQ page for \"<span class=\"fill\">[QUESTION]</span>\" for people in <span class=\"fill\">[SERVICE AREA]</span>. Answer in the first two sentences, then details.<br>General information only, not legal advice. No promised outcomes. Under 500 words.</div><p><b>Compliance prompt:</b></p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Check this page against attorney advertising rules for <span class=\"fill\">[STATE]</span>: no guarantees or case values, required disclaimers present,<br>no misleading claims, testimonials labeled. Return \"approve\" or a list of fixes.</div><p>Send fixes back to the writer, then have an attorney approve before it goes live.</p>"
+  },
+  {
+   "title": "When something goes wrong (every step has a way back)",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Step</th><th>Problem</th><th>Who fixes it</th><th>Back on track</th></tr><tr><td>Upload</td><td>Report photo unreadable</td><td>Agent asks for a clearer photo</td><td>She resends</td></tr><tr><td>Decision</td><td>Not sure it's a fit</td><td>You review it</td><td>You pick the path</td></tr><tr><td>Booking</td><td>Time doesn't work</td><td>Agent offers two more times</td><td>She picks one</td></tr><tr><td>Follow-up</td><td>No answer after 3 tries</td><td>You call her</td><td>Back on the calendar</td></tr><tr><td>Case file</td><td>Something missing</td><td>Agent texts her to fill the gap</td><td>Attorney walks in prepared</td></tr><tr><td>Retainer</td><td>Not signed in 2 days</td><td>Agent reminds her, then flags you</td><td>Signed</td></tr><tr><td>Review</td><td>Not happy</td><td>You call and make it right</td><td>Then the review link</td></tr></table></div><p>The rule: when the AI isn't sure, it hands it to a person. The client never gets stuck.</p>"
+  },
+  {
+   "title": "Rules that keep this safe",
+   "body": "<ul><li>Text only people who asked you to, and include \"Reply STOP to opt out.\"</li><li>Never estimate case values or promise results, in texts or on pages.</li><li>An attorney approves anything that goes out as legal content.</li></ul>"
+  },
+  {
+   "title": "Want this built for your business?",
+   "body": "<p>Do it yourself with this guide, or let us do the heavy lifting.</p><div class=\"prompt\"><span class=\"tag\">Want this built for your business?</span>Tell us about your business and book a free call, or have us design your custom AI workflow ($297, credited toward the build if you hire us). <a href=\"/workflow/?kw=booked\">Tell us about your business &rarr;</a></div>"
+  }
+ ],
+ "locked": [
+  "The exact n8n and Make builds for every agent in this workflow",
+  "Prompts tuned to your business, ready to paste",
+  "How to connect it to your CRM, texting and calendar",
+  "Live calls: we build your first workflow together"
+ ]
+}

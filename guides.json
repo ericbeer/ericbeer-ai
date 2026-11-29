@@ -1,5 +1,63 @@
 [
   {
+    "slug": "plumbing-emergency-playbook",
+    "title": "The Plumbing Emergency Playbook: AI that handles every emergency, from one photo",
+    "short": "The Plumbing Emergency Playbook",
+    "blurb": "Still answering every emergency call yourself? The full AI workflow from the reel: photo or video upload, triage in 10 seconds, emergency, routine and leak-hunt paths, and exactly what happens when something goes wrong. Every step, every prompt.",
+    "keyword": "PLUMBER",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/plumbing-emergency-cover.png",
+    "inside": [
+      "What you need",
+      "Step 1. The photo upload (any time, day or night)",
+      "Step 2. The triage agent (10 seconds)",
+      "Path A. Emergency (right now)",
+      "Path B. Not urgent (next opening)",
+      "Path C. Leak hunt (booked)",
+      "Bonus path. Cold snap (before pipes freeze)",
+      "Step 3. The intake agent: one job file",
+      "Step 4. The invoice agent",
+      "Step 5. The review agent",
+      "Step 6. The report agent (every night)",
+      "When something goes wrong (every step has a way back)",
+      "Rules that keep this safe",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "website-books-injury-clients",
+    "title": "The Website That Books Injury Clients: AI intake at 9 PM, a consultation 30 seconds later",
+    "short": "The Website That Books Injury Clients",
+    "blurb": "Your law firm's website just sits there after hours? The full AI workflow from the reel: upload, intake, the case decision, booking, follow-up, case file, retainer, reviews and getting found on ChatGPT, plus who steps in when something goes wrong.",
+    "keyword": "BOOKED",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/injury-clients-cover.png",
+    "inside": [
+      "What you need",
+      "Step 1. The upload (9 PM)",
+      "Step 2. The intake agent (10 seconds)",
+      "Step 3. The case agent decides which way to go",
+      "Step 4. The booking agent (30 seconds)",
+      "Step 5. Warm up",
+      "Step 6. Follow-up",
+      "Step 7. The case file agent",
+      "Step 8. Retainer and records",
+      "Step 9. The review agent",
+      "Step 10. Get found: strategy, writer and compliance agents",
+      "When something goes wrong (every step has a way back)",
+      "Rules that keep this safe",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
     "slug": "ai-privacy-checklist",
     "title": "The AI Privacy Checklist: where your chatbot secrets go, and the 3 settings to change today",
     "short": "The AI Privacy Checklist",

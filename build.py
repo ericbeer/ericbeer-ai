@@ -324,6 +324,56 @@ contact = head("Contact | Eric Beer", "Partnerships, speaking and collaborations
 </body></html>"""
 write("/contact/", contact)
 
+# ---------- custom AI workflow request ----------
+CAL_FREE = "https://links.performancemarketer.io/widget/booking/wuVY5RoISAoElIU8getB"
+CAL_PAID = "https://links.performancemarketer.io/widget/booking/EgOwBYdthM79Em83PWAL"
+WF_FIELDS = """<input type="hidden" name="type" value="workflow">
+<fieldset class="plan"><legend>What would you like?</legend>
+<label class="opt"><input type="radio" name="plan" value="free-call" checked> <span><b>A free call.</b> Tell us about your business and we'll talk about where AI fits.</span></label>
+<label class="opt"><input type="radio" name="plan" value="workflow-design"> <span><b>Design my AI workflow, $297.</b> We map out your custom AI workflow and walk you through it on a 60-minute call. If you hire us to build it, the $297 is credited toward the build.</span></label>
+</fieldset>
+<div class="two"><div><label for="w-first">First name</label><input id="w-first" type="text" name="first_name" autocomplete="given-name" required></div>
+<div><label for="w-last">Last name</label><input id="w-last" type="text" name="last_name" autocomplete="family-name"></div></div>
+<div><label for="w-email">Email</label><input id="w-email" type="email" name="email" autocomplete="email" required></div>
+<div><label for="w-phone">Phone</label><input id="w-phone" type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-5555" required></div>
+<div><label for="w-company">Company name</label><input id="w-company" type="text" name="company" autocomplete="organization" required></div>
+<div><label for="w-site">Website</label><input id="w-site" type="text" name="website" placeholder="yourcompany.com"></div>
+<div><label for="w-industry">What does your business do?</label><input id="w-industry" type="text" name="industry" placeholder="For example: plumbing, personal injury law, dental office"></div>
+<div><label for="w-leads">How do customers reach you today?</label><input id="w-leads" type="text" name="lead_sources" placeholder="Calls, website form, DMs, referrals..."></div>
+<div><label for="w-notes">Anything you want to add</label><textarea id="w-notes" name="message" rows="5" placeholder="What you're doing now, the tasks that eat your time, what you'd love AI to handle"></textarea></div>"""
+workflow = head("Get your custom AI workflow | Eric Beer", "Tell us about your business, then book a free call, or have us design your custom AI workflow.", "/workflow/") + f"""
+<body data-keyword="">
+{nav('')}
+<main><section class="block contact workflow"><div class="wrap">
+<div class="script">for business owners</div>
+<h2>Put AI to work in your business</h2>
+<p class="sub">You know you need AI in your business, but you're not sure how. Tell us about your business, then book a call. We'll show you the AI workflow that fits you, like the ones in my videos: what starts it, the decisions the agents make, and what happens when something goes wrong.</p>
+<div class="grid">
+<div class="panel">
+<h3>Three ways to start</h3>
+<ul class="ways"><li><b>Do it yourself:</b> grab a <a href="/guides/">free step-by-step guide</a>.</li><li><b>Free call:</b> fill out this form and book a time. We'll talk about where AI fits in your business.</li><li><b>Done for you, $297:</b> we design your custom AI workflow and walk you through it on the call. If you hire us to build it, the $297 is credited toward the build.</li></ul>
+<h3 style="margin-top:22px">How it works</h3>
+<ol class="steps"><li><b>Tell us about your business.</b> Two minutes, right here.</li><li><b>Book your call</b> on the next screen.</li><li><b>We talk it through</b> and show you how to put it to work.</li></ol>
+</div>
+<div class="panel">
+<form class="form" data-form="workflow" action="https://services.leadconnectorhq.com/hooks/Xq2iuMgGjsWRjh9q58Ii/webhook-trigger/6aa5f268-4cb9-4a6b-a068-58cd4b644894" method="post">
+{WF_FIELDS}
+{CONSENT.replace("Not required to get the guide.", "Not required.")}
+<button class="btn btn-primary" type="submit">Next: book my call</button>
+<div class="msg" role="status" aria-live="polite"></div>
+<p class="note">We'll use this to prepare for your call. You'll also get my short daily email about using AI in your business. Unsubscribe anytime.</p>
+</form>
+<div class="book" id="book-free" hidden><h3>Pick a time for your free call</h3><iframe title="Book a free AI workflow call" data-src="{CAL_FREE}" loading="lazy"></iframe><p class="note"><a href="{CAL_FREE}" target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>
+<div class="book" id="book-paid" hidden><h3>Book your AI workflow design session ($297)</h3><iframe title="Book an AI workflow design session" data-src="{CAL_PAID}" loading="lazy"></iframe><p class="note">Credited toward the build if you hire us to build it. <a href="{CAL_PAID}" target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>
+</div>
+</div>
+</div></section></main>
+{FOOT}
+<style>.workflow textarea{{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink);resize:vertical;box-sizing:border-box}}.workflow .two{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}.workflow .steps,.workflow .ways{{text-align:left;padding-left:20px;line-height:1.6}}.workflow .steps li,.workflow .ways li{{margin-bottom:8px}}.workflow .plan{{border:0;padding:0;margin:0 0 6px}}.workflow .plan legend{{font-weight:600;margin-bottom:8px}}.workflow .opt{{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;cursor:pointer;line-height:1.45}}.workflow .opt input{{margin-top:4px}}.workflow .book iframe{{width:100%;height:900px;border:0;border-radius:12px;background:#fff}}@media(max-width:600px){{.workflow .two{{grid-template-columns:1fr}}}}</style>
+</body></html>"""
+write("/workflow/", workflow)
+
+
 # ---------- privacy ----------
 privacy = head("Privacy | Eric Beer", "How Eric Beer handles your information.", "/privacy/") + f"""
 <body>
@@ -343,6 +393,6 @@ write("/404.html", head("Not found | Eric Beer", "Page not found.", "/404") + f"
 # CNAME is written once ericbeer.ai DNS points at GitHub Pages
 if os.environ.get("EB_DOMAIN"): open(os.path.join(ROOT, "CNAME"), "w").write("ericbeer.ai\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls = ["/", "/guides/", "/contact/", "/privacy/", "/help/"] + [f"/guides/{g['slug']}/" for g in G]
+urls = ["/", "/guides/", "/contact/", "/privacy/", "/help/", "/workflow/"] + [f"/guides/{g['slug']}/" for g in G]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls) + "</urlset>\n")
 print("built", len(urls), "pages")

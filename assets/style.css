@@ -205,3 +205,4 @@ footer a{color:var(--ink)}
 .org .col{display:flex;flex-direction:column;gap:6px}
 .org .note{margin-top:12px;font-size:13px;color:var(--muted)}
 @media (max-width:860px){.org .dept{grid-template-columns:repeat(2,1fr)}}
+.guide-read .table-wrap{overflow-x:auto;margin:14px 0}.guide-read table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}.guide-read th,.guide-read td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.guide-read th{background:var(--paper);font-weight:600}
