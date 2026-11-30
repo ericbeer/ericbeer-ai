@@ -23,10 +23,11 @@
     var tg = ["src-ericbeer-ai"];
     if (payload.type === "waitlist") tg.push("skool-waitlist");
     if (payload.type === "contact") tg.push("contact-form");
+    if (payload.type === "newsletter") tg.push("newsletter");
     if (payload.type === "workflow") { tg.push("workflow-request"); tg.push("lm-ai-workflow"); if (q.want) { payload.want = q.want; tg.push("want-" + String(q.want).toLowerCase()); } if (payload.plan) tg.push("plan-" + payload.plan); }
     if (payload.guide) tg.push("lm-" + payload.guide);
     if (payload.keyword) tg.push("kw-" + String(payload.keyword).toLowerCase());
-    if (payload.type === "lead" || payload.type === "waitlist" || payload.type === "workflow") tg.push("daily-list");
+    if (payload.type === "lead" || payload.type === "waitlist" || payload.type === "workflow" || payload.type === "newsletter") tg.push("daily-list");
     payload.tags = tg.join(", ");
     payload.submitted_at = new Date().toISOString();
     if (WEBHOOK.indexOf("http") !== 0) return Promise.reject(new Error("not-configured"));
@@ -50,7 +51,7 @@
     document.querySelectorAll("[data-first-name]").forEach(function (el) { if (lead && lead.first_name) el.textContent = ", " + lead.first_name; });
   }
 
-  // Forms: data-form="lead" (guide sign-up) or "waitlist"
+  // Forms: data-form="lead" (guide sign-up), "newsletter", "workflow", "contact" or "waitlist"
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var known = store(true);
     if (known) {
@@ -73,7 +74,8 @@
       send(d).then(function () {
         store(false, { first_name: d.first_name, email: d.email, phone: d.phone || (known && known.phone) || "" });
         msg.className = "msg ok";
-        msg.textContent = form.dataset.form === "waitlist" ? "You're on the list, " + d.first_name + ". Watch your inbox for your founding-member price."
+        msg.textContent = form.dataset.form === "newsletter" ? "You're in, " + d.first_name + ". Your first email is on the way."
+          : form.dataset.form === "waitlist" ? "You're on the list, " + d.first_name + ". Watch your inbox for your founding-member price."
           : form.dataset.form === "workflow" ? "Thanks, " + d.first_name + ". Now pick a time for your call."
           : "Done. Your guide is ready below.";
         if (form.dataset.form === "workflow") {

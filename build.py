@@ -8,6 +8,7 @@ SOCIAL = json.load(open(os.path.join(ROOT, "social.json")))
 e = html.escape
 import hashlib
 CSS_V = hashlib.md5(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]
+JS_V = hashlib.md5(open(os.path.join(ROOT, "assets", "site.js"), "rb").read()).hexdigest()[:8]
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">'
 
@@ -41,17 +42,17 @@ def head(title, desc, path, extra=""):
 
 
 def nav(active):
-    items = [("/", "Home"), ("/guides/", "Free guides"), ("/contact/", "Contact")]
+    items = [("/", "Home"), ("/guides/", "Free guides"), ("/#work-with-eric", "Work with Eric"), ("/contact/", "Contact")]
     lis = "".join(f'<li><a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a></li>' for h, t in items)
     return f'<header class="nav"><div class="wrap"><a class="brand" href="/">Eric Beer<span>.</span></a><nav aria-label="Main"><ul>{lis}</ul></nav></div></header>'
 
 
 FOOT = f"""<footer><div class="wrap">
-<div class="socials">{"".join(f'<a href="{p["url"]}" rel="noopener">{p["name"]}</a>' for p in SOCIAL["profiles"])}<a href="/guides/">Free guides</a><a href="/#waitlist">Waitlist</a></div>
+<div class="socials">{"".join(f'<a href="{p["url"]}" rel="noopener">{p["name"]}</a>' for p in SOCIAL["profiles"])}<a href="/guides/">Free guides</a><a href="/#newsletter">Newsletter</a><a href="/#work-with-eric">Work with Eric</a></div>
 <div>Eric Beer &middot; AI teams for business owners, no tech required</div>
 <div style="margin-top:6px">&copy; 2026 Eric Beer &middot; <a href="/privacy/">Privacy</a></div>
 </div></footer>
-<script src="/assets/site.js" defer></script>"""
+<script src="/assets/site.js?v={JS_V}" defer></script>"""
 
 
 def card(g):
@@ -104,6 +105,66 @@ CLUB = f"""<section class="block" id="waitlist"><div class="wrap"><div class="cl
 </div></div></section>"""
 
 
+# The Skool waitlist is hidden for now (set SHOW_WAITLIST = True to bring the block back).
+SHOW_WAITLIST = False
+
+
+def newsletter_form():
+    return f"""<form class="form" data-form="newsletter" action="https://services.leadconnectorhq.com/hooks/Xq2iuMgGjsWRjh9q58Ii/webhook-trigger/6aa5f268-4cb9-4a6b-a068-58cd4b644894" method="post">
+<input type="hidden" name="type" value="newsletter">
+<div><label for="nl-name">First name</label><input id="nl-name" type="text" name="first_name" autocomplete="given-name" required></div>
+<div><label for="nl-email">Email</label><input id="nl-email" type="email" name="email" autocomplete="email" required></div>
+<button class="btn btn-gold" type="submit">Get the newsletter</button>
+<div class="msg" role="status" aria-live="polite"></div>
+<p class="note">Free. One short email a day. Unsubscribe anytime.</p>
+</form>"""
+
+
+# <span id="waitlist"> keeps old /#waitlist links landing here.
+NEWSLETTER = f"""<section class="block" id="newsletter"><span id="waitlist" aria-hidden="true"></span><div class="wrap"><div class="club">
+<div class="script">the Eric Beer newsletter</div>
+<h2>Put AI to work, one email a day</h2>
+<p class="sub" style="color:#C9C2B3">What I'm building with AI in my business, the prompts and agents I actually use, and every new free guide first.</p>
+<ul>
+<li>One short email a day, read in 2 minutes</li>
+<li>New guides and agent setups before anyone else</li>
+<li>First to hear when the community opens</li>
+</ul>
+{newsletter_form()}
+</div></div></section>"""
+
+
+def work_section():
+    community_btn = (f'<a class="btn btn-gold" href="{os.environ.get("EB_SKOOL_URL")}">Join the community &rarr;</a>'
+                     if (os.environ.get("EB_SKOOL_URL") or "").startswith("http") else
+                     '<a class="btn btn-ghost" href="/#newsletter">Get first access &rarr;</a>')
+    community_tag = "7 days free, then $97/month" if community_btn.startswith('<a class="btn btn-gold"') else "opening soon"
+    return f"""<section class="block work" id="work-with-eric"><div class="wrap">
+<div class="script">work with Eric</div>
+<h2>Two ways to work with me</h2>
+<p class="sub">Learn it yourself with my community, or have us build your AI workflow for you.</p>
+<div class="offers">
+<div class="panel offer">
+<div class="otag">{community_tag}</div>
+<h3>The community</h3>
+<p>I hand you the AI agents and systems I use to run my business, and show you how to put them to work.</p>
+<ul><li>Ready-made AI agents</li><li>Every guide in full</li><li>Live calls</li></ul>
+{community_btn}
+</div>
+<div class="panel offer">
+<div class="otag">done for you</div>
+<h3>We build your AI workflow</h3>
+<p>Tell us about your business. We'll show you where AI fits and build the workflow for you.</p>
+<ul><li>2-minute form</li><li>Free call</li><li>Built around your business</li></ul>
+<a class="btn btn-primary" href="/workflow/">Build my AI workflow &rarr;</a>
+</div>
+</div>
+</div></section>"""
+
+
+SIGNUP = (CLUB if SHOW_WAITLIST else NEWSLETTER) + '\n<hr class="divider">\n' + work_section()
+
+
 def write(path, content):
     full = os.path.join(ROOT, path.strip("/"), "index.html") if not path.endswith(".html") else os.path.join(ROOT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -140,14 +201,14 @@ home = head("Eric Beer | AI teams for business owners", "Free guides, prompts an
 <h1>Eric <em>Beer</em></h1>
 <div class="tag">AI teams for business owners, no tech required</div>
 <p class="lead">I help business owners put AI agents to work: more leads, faster follow-up, less busywork. No coding and no 50 tools. Just the exact prompts, systems and agent teams I use to run my own business, broken down so you can copy them.</p>
-<div class="cta-row"><a class="btn btn-primary" href="#waitlist">Join the waitlist</a><a class="btn btn-ghost" href="/guides/">Browse free guides</a></div>
-<div class="script ps" style="font-size:24px">p.s. the waitlist is open &rarr;</div>
+<div class="cta-row"><a class="btn btn-primary" href="#newsletter">Get the newsletter</a><a class="btn btn-ghost" href="/guides/">Browse free guides</a></div>
+<div class="script ps" style="font-size:24px">p.s. want us to build it for you? <a href="#work-with-eric">work with me</a> &rarr;</div>
 <div class="pills"><span class="pill"><b>20+ yrs</b> in performance marketing</span><span class="pill">founder of <b>BeChosen</b></span><span class="pill">runs his business with an <b>AI team</b></span></div>
 </div>
 <div><figure class="polaroid"><span class="tape"></span><img src="/assets/eric-hero.jpg" alt="Eric Beer" width="720" height="900"><span class="sticker">AI obsessed</span><figcaption class="cap">building my AI team</figcaption></figure></div>
 </div></section>
 <hr class="divider">
-{CLUB}
+{SIGNUP}
 <hr class="divider">
 <section class="block"><div class="wrap">
 <div class="script">most loved</div>
@@ -190,7 +251,7 @@ lib = head("Free AI guides | Eric Beer", "Every free AI guide, prompt pack and a
 <div class="cards">{''.join(card(g) for g in G)}</div>
 </div></section>
 <hr class="divider">
-{CLUB}
+{SIGNUP}
 </main>
 {FOOT}
 </body></html>"""
@@ -199,9 +260,9 @@ write("/guides/", lib)
 # ---------- guide pages ----------
 # Public page = teaser + sign-up. The free part lives on a private page that is only sent by email
 # (or in a DM to someone ManyChat already captured). The locked part is never in any page's HTML.
-SKOOL_URL = os.environ.get("EB_SKOOL_URL") or "/#waitlist"
+SKOOL_URL = os.environ.get("EB_SKOOL_URL") or "/#newsletter"
 SKOOL_LIVE = SKOOL_URL.startswith("http")
-SKOOL_CTA = "Start my 7-day free trial" if SKOOL_LIVE else "Join the waitlist"
+SKOOL_CTA = "Start my 7-day free trial" if SKOOL_LIVE else "Get first access"
 
 
 def content(slug):
@@ -212,7 +273,7 @@ def full_access_card(g):
     line = ("Get the full guide, every other guide, the AI agents I use and live calls inside my community. "
             "Free for 7 days, then $97/month. Cancel anytime." if SKOOL_LIVE else
             "The full guide, every other guide, the AI agents I use and live calls are going inside my community. "
-            "Join the waitlist for the founding-member price.")
+            "Get my newsletter and you'll be first to hear when it opens.")
     return f"""<div class="full-card"><h2>Want the complete guide?</h2><p>{line}</p>
 <a class="btn btn-gold" href="{SKOOL_URL}">{SKOOL_CTA} &rarr;</a></div>"""
 
@@ -221,7 +282,7 @@ def unlock_block(g, c):
     locked = "".join(f"<li>{e(x)}</li>" for x in c["locked"])
     bars = "".join('<span class="bar" style="width:%d%%"></span>' % w for w in (96, 88, 92, 70, 95, 84, 60, 90, 78))
     price = ('7 days free, then <b>$97/month</b>. Cancel anytime.' if SKOOL_LIVE else
-             'Founding members: <b>$47 first month</b>, then $97/month.')
+             'Opening soon. Newsletter readers hear first.')
     return f"""<section class="locked"><div class="fade" aria-hidden="true">{bars}</div>
 <div class="lockbox">
 <div class="script">the rest of this guide is inside the community</div>
@@ -290,7 +351,7 @@ for g in G:
 <div class="script">keep going</div>
 <h2>More free guides</h2>
 <div class="cards">{''.join(card(x) for x in G if x['slug'] != g['slug'])}<div class="card soon"><div class="script">new guides every week</div><p><a href="/guides/">See the library</a></p></div></div>
-<p style="margin-top:24px"><a class="btn btn-primary" href="/">Explore ericbeer.ai</a> <a class="btn btn-ghost" href="/#waitlist">Join the waitlist</a></p>
+<p style="margin-top:24px"><a class="btn btn-primary" href="/">Explore ericbeer.ai</a> <a class="btn btn-ghost" href="/#newsletter">Get the newsletter</a> <a class="btn btn-ghost" href="/#work-with-eric">Work with Eric</a></p>
 </div></section>
 {watch_section()}
 </main>
@@ -375,7 +436,7 @@ privacy = head("Privacy | Eric Beer", "How Eric Beer handles your information.",
 {nav('')}
 <main><section class="block"><div class="wrap" style="max-width:720px;text-align:left">
 <h2>Privacy</h2>
-<p>When you sign up for a guide, the waitlist or my emails, I collect the name, email and phone number you give me, plus which guide you asked for. I use it to send you what you asked for, my daily email, and occasional offers. You can unsubscribe from email at any time with the link in every email, and stop texts by replying STOP.</p>
+<p>When you sign up for a guide, my newsletter or a call, I collect the name, email and phone number you give me, plus which guide you asked for. I use it to send you what you asked for, my daily email, and occasional offers. You can unsubscribe from email at any time with the link in every email, and stop texts by replying STOP.</p>
 <p>I store your information in my CRM (GoHighLevel). I don't sell your information. This site doesn't use advertising trackers; it remembers on your own device that you've signed up, so you don't have to fill the form twice.</p>
 <p>To have your information removed, use the <a href="/contact/">contact form</a>.</p>
 </div></section></main>
