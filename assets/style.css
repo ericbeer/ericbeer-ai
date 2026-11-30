@@ -207,7 +207,7 @@ footer a{color:var(--ink)}
 @media (max-width:860px){.org .dept{grid-template-columns:repeat(2,1fr)}}
 .guide-read .table-wrap{overflow-x:auto;margin:14px 0}.guide-read table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}.guide-read th,.guide-read td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.guide-read th{background:var(--paper);font-weight:600}
 /* Work with Eric */
-.offers{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:28px auto 0;text-align:left}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:28px auto 0;text-align:left}
 .offer{display:flex;flex-direction:column;gap:6px;padding:28px}
 .offer .otag{font-family:"Caveat",cursive;font-size:22px;color:var(--blue)}
 .offer h3{font-size:24px}

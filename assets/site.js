@@ -24,7 +24,7 @@
     if (payload.type === "waitlist") tg.push("skool-waitlist");
     if (payload.type === "contact") tg.push("contact-form");
     if (payload.type === "newsletter") tg.push("newsletter");
-    if (payload.type === "workflow") { tg.push("workflow-request"); tg.push("lm-ai-workflow"); if (q.want) { payload.want = q.want; tg.push("want-" + String(q.want).toLowerCase()); } if (payload.plan) tg.push("plan-" + payload.plan); }
+    if (payload.type === "workflow") { tg.push("workflow-request"); tg.push("lm-ai-workflow"); if (q.want) { payload.want = q.want; tg.push("want-" + String(q.want).toLowerCase()); } if (payload.plan) tg.push("plan-" + payload.plan); if (payload.service) tg.push("service-" + payload.service); }
     if (payload.guide) tg.push("lm-" + payload.guide);
     if (payload.keyword) tg.push("kw-" + String(payload.keyword).toLowerCase());
     if (payload.type === "lead" || payload.type === "waitlist" || payload.type === "workflow" || payload.type === "newsletter") tg.push("daily-list");
@@ -68,6 +68,7 @@
       else if (!validEmail(d.email || "")) err = "Please use a real email you check. Your guide link goes there.";
       else if ((form.dataset.form === "lead" || form.dataset.form === "workflow") && !validPhone(d.phone || "")) err = "Please add a phone number with area code.";
       else if (form.dataset.form === "workflow" && !d.company) err = "Please add your company name.";
+      else if (form.dataset.form === "workflow" && (!d.team_size || !d.monthly_revenue || !d.timeline)) err = "Please pick your team size, revenue and when you want to start.";
       if (err) { msg.className = "msg err"; msg.textContent = err; return; }
       d.type = form.dataset.form; d.guide = form.dataset.guide || ""; d.sms_consent = d.sms_consent ? "yes" : "no";
       btn.disabled = true; var label = btn.textContent; btn.textContent = "One sec...";
@@ -93,7 +94,8 @@
     });
   });
 
-  // Workflow page: "Build it for me" links preselect the paid design session
+  // Workflow page: ?want=affiliate-network (or ai-workflow) preselects the service
+  (function () { var w = params().want; if (!w) return; var r = document.querySelector('input[name="service"][value="' + String(w).replace(/[^a-z-]/gi, "") + '"]'); if (r) r.checked = true; })();
 
   // Guide pages: already signed up on this device? Unlock and log the guide to their contact.
   var gp = document.body.dataset.guide;

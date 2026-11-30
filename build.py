@@ -135,28 +135,34 @@ NEWSLETTER = f"""<section class="block" id="newsletter"><span id="waitlist" aria
 
 
 def work_section():
-    community_btn = (f'<a class="btn btn-gold" href="{os.environ.get("EB_SKOOL_URL")}">Join the community &rarr;</a>'
-                     if (os.environ.get("EB_SKOOL_URL") or "").startswith("http") else
-                     '<a class="btn btn-ghost" href="/#newsletter">Get first access &rarr;</a>')
-    community_tag = "7 days free, then $97/month" if community_btn.startswith('<a class="btn btn-gold"') else "opening soon"
+    sk = os.environ.get("EB_SKOOL_URL") or ""
+    community_btn = (f'<a class="btn btn-gold" href="{sk}" rel="noopener">Join the community &rarr;</a>' if sk.startswith("http")
+                     else '<a class="btn btn-gold" href="/#newsletter">Join the community &rarr;</a>')
     return f"""<section class="block work" id="work-with-eric"><div class="wrap">
 <div class="script">work with Eric</div>
-<h2>Two ways to work with me</h2>
-<p class="sub">Learn it yourself with my community, or have us build your AI workflow for you.</p>
+<h2>Ways to work with me</h2>
+<p class="sub">Learn it with the community, or have us build it for you.</p>
 <div class="offers">
 <div class="panel offer">
-<div class="otag">{community_tag}</div>
-<h3>The community</h3>
-<p>I hand you the AI agents and systems I use to run my business, and show you how to put them to work.</p>
+<div class="otag">learn it yourself</div>
+<h3>Join the community</h3>
+<p>The AI agents and systems I use, handed to you, with people doing the same thing.</p>
 <ul><li>Ready-made AI agents</li><li>Every guide in full</li><li>Live calls</li></ul>
 {community_btn}
 </div>
 <div class="panel offer">
 <div class="otag">done for you</div>
 <h3>We build your AI workflow</h3>
-<p>Tell us about your business. We'll show you where AI fits and build the workflow for you.</p>
+<p>Tell us about your business. We'll map where AI fits and build it for you.</p>
 <ul><li>2-minute form</li><li>Free call</li><li>Built around your business</li></ul>
-<a class="btn btn-primary" href="/workflow/">Build my AI workflow &rarr;</a>
+<a class="btn btn-primary" href="/workflow/?want=ai-workflow">Book my AI workflow call &rarr;</a>
+</div>
+<div class="panel offer">
+<div class="otag">done for you</div>
+<h3>Your own affiliate network</h3>
+<p>We set up and run an affiliate network for your offer: tracking, partners and payouts.</p>
+<ul><li>Tracking set up</li><li>Partners recruited</li><li>Commissions handled</li></ul>
+<a class="btn btn-primary" href="/workflow/?want=affiliate-network">Book my affiliate network call &rarr;</a>
 </div>
 </div>
 </div></section>"""
@@ -389,6 +395,11 @@ write("/contact/", contact)
 CAL_FREE = "https://links.performancemarketer.io/widget/booking/wuVY5RoISAoElIU8getB"
 WF_FIELDS = """<input type="hidden" name="type" value="workflow">
 <input type="hidden" name="plan" value="free-call">
+<fieldset class="plan"><legend>What do you want help with?</legend>
+<label class="opt"><input type="radio" name="service" value="ai-workflow" checked> <span><b>An AI workflow</b> for my business</span></label>
+<label class="opt"><input type="radio" name="service" value="affiliate-network"> <span><b>My own affiliate network</b>, set up and run for me</span></label>
+<label class="opt"><input type="radio" name="service" value="not-sure"> <span><b>Not sure yet</b>, let's talk</span></label>
+</fieldset>
 <div class="two"><div><label for="w-first">First name</label><input id="w-first" type="text" name="first_name" autocomplete="given-name" required></div>
 <div><label for="w-last">Last name</label><input id="w-last" type="text" name="last_name" autocomplete="family-name"></div></div>
 <div><label for="w-email">Email</label><input id="w-email" type="email" name="email" autocomplete="email" required></div>
@@ -396,19 +407,22 @@ WF_FIELDS = """<input type="hidden" name="type" value="workflow">
 <div><label for="w-company">Company name</label><input id="w-company" type="text" name="company" autocomplete="organization" required></div>
 <div><label for="w-site">Website</label><input id="w-site" type="text" name="website" placeholder="yourcompany.com"></div>
 <div><label for="w-industry">What does your business do?</label><input id="w-industry" type="text" name="industry" placeholder="For example: plumbing, personal injury law, dental office"></div>
+<div class="two"><div><label for="w-team">Team size</label><select id="w-team" name="team_size" required><option value="">Pick one</option><option>Just me</option><option>2-10</option><option>11-50</option><option>51+</option></select></div>
+<div><label for="w-rev">Monthly revenue</label><select id="w-rev" name="monthly_revenue" required><option value="">Pick one</option><option>Under $10K</option><option>$10K-$50K</option><option>$50K-$250K</option><option>$250K+</option></select></div></div>
+<div><label for="w-when">When do you want to start?</label><select id="w-when" name="timeline" required><option value="">Pick one</option><option>Right away</option><option>In the next 30 days</option><option>In 1-3 months</option><option>Just exploring</option></select></div>
 <div><label for="w-leads">How do customers reach you today?</label><input id="w-leads" type="text" name="lead_sources" placeholder="Calls, website form, DMs, referrals..."></div>
 <div><label for="w-notes">Anything you want to add</label><textarea id="w-notes" name="message" rows="5" placeholder="What you're doing now, the tasks that eat your time, what you'd love AI to handle"></textarea></div>"""
-workflow = head("Get your custom AI workflow | Eric Beer", "Tell us about your business, then book a free call about where AI fits.", "/workflow/") + f"""
+workflow = head("Work with Eric | Eric Beer", "Tell us about your business, then book a free call: an AI workflow or your own affiliate network, built for you.", "/workflow/") + f"""
 <body data-keyword="">
 {nav('')}
 <main><section class="block contact workflow"><div class="wrap">
 <div class="script">for business owners</div>
-<h2>Put AI to work in your business</h2>
-<p class="sub">You know you need AI in your business, but you're not sure how. Tell us about your business, then book a call. We'll show you the AI workflow that fits you, like the ones in my videos: what starts it, the decisions the agents make, and what happens when something goes wrong.</p>
+<h2>Work with us</h2>
+<p class="sub">Tell us about your business, then book a free call. We'll build your AI workflow, or set up and run your own affiliate network.</p>
 <div class="grid">
 <div class="panel">
-<h3>Two ways to start</h3>
-<ul class="ways"><li><b>Do it yourself:</b> grab a <a href="/guides/">free step-by-step guide</a>.</li><li><b>Free call:</b> fill out this form and book a time. We'll talk about where AI fits in your business.</li></ul>
+<h3>Ways to start</h3>
+<ul class="ways"><li><b>Do it yourself:</b> grab a <a href="/guides/">free step-by-step guide</a>.</li><li><b>Join the community:</b> <a href="/#work-with-eric">learn it with us</a>.</li><li><b>Done for you:</b> fill out this form and book a free call.</li></ul>
 <h3 style="margin-top:22px">How it works</h3>
 <ol class="steps"><li><b>Tell us about your business.</b> Two minutes, right here.</li><li><b>Book your call</b> on the next screen.</li><li><b>We talk it through</b> and show you how to put it to work.</li></ol>
 </div>
@@ -420,12 +434,12 @@ workflow = head("Get your custom AI workflow | Eric Beer", "Tell us about your b
 <div class="msg" role="status" aria-live="polite"></div>
 <p class="note">We'll use this to prepare for your call. You'll also get my short daily email about using AI in your business. Unsubscribe anytime.</p>
 </form>
-<div class="book" id="book-free" hidden><h3>Pick a time for your free call</h3><iframe title="Book a free AI workflow call" data-src="{CAL_FREE}" loading="lazy"></iframe><p class="note"><a href="{CAL_FREE}" target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>
+<div class="book" id="book-free" hidden><h3>Pick a time for your free call</h3><iframe title="Book a free call" data-src="{CAL_FREE}" loading="lazy"></iframe><p class="note"><a href="{CAL_FREE}" target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>
 </div>
 </div>
 </div></section></main>
 {FOOT}
-<style>.workflow textarea{{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink);resize:vertical;box-sizing:border-box}}.workflow .two{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}.workflow .steps,.workflow .ways{{text-align:left;padding-left:20px;line-height:1.6}}.workflow .steps li,.workflow .ways li{{margin-bottom:8px}}.workflow .plan{{border:0;padding:0;margin:0 0 6px}}.workflow .plan legend{{font-weight:600;margin-bottom:8px}}.workflow .opt{{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;cursor:pointer;line-height:1.45}}.workflow .opt input{{margin-top:4px}}.workflow .book iframe{{width:100%;height:900px;border:0;border-radius:12px;background:#fff}}@media(max-width:600px){{.workflow .two{{grid-template-columns:1fr}}}}</style>
+<style>.workflow textarea{{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink);resize:vertical;box-sizing:border-box}}.workflow .two{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}.workflow .steps,.workflow .ways{{text-align:left;padding-left:20px;line-height:1.6}}.workflow .steps li,.workflow .ways li{{margin-bottom:8px}}.workflow .plan{{border:0;padding:0;margin:0 0 6px}}.workflow .plan legend{{font-weight:600;margin-bottom:8px}}.workflow .opt{{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;cursor:pointer;line-height:1.45}}.workflow .opt input{{margin-top:4px}}.workflow select{{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}}.workflow .book iframe{{width:100%;height:900px;border:0;border-radius:12px;background:#fff}}@media(max-width:600px){{.workflow .two{{grid-template-columns:1fr}}}}</style>
 </body></html>"""
 write("/workflow/", workflow)
 
