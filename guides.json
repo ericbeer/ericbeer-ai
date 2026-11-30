@@ -1,5 +1,34 @@
 [
   {
+    "slug": "ai-listing-workflow",
+    "title": "The AI Listing Workflow: comps, price report, MLS copy and marketing that wait for your OK",
+    "short": "The AI Listing Workflow",
+    "blurb": "Still pulling comps and writing listings at night? The full AI workflow from the reel: comps, the price report, photo labels, MLS description, a Fair Housing check, carousel, just listed emails, one approval, showings and reviews. Every prompt.",
+    "keyword": "LISTING",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/listing-cover.png",
+    "inside": [
+      "What you need",
+      "Step 1. The lead (your website)",
+      "Step 2. The comps agent",
+      "Step 3. The filter agent drops bad comps",
+      "Step 4. The adjust agent shows the math",
+      "Step 5. The price report",
+      "Step 6. You win the listing: the listing agent reads every photo",
+      "Step 7. The MLS description",
+      "Step 8. The Fair Housing check",
+      "Step 9. Market it",
+      "Step 10. You approve one list",
+      "Step 11. Showings",
+      "Step 12. Reviews",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
     "slug": "first-text-to-signed-retainer",
     "title": "From First Text to Signed Retainer: one AI workflow for car accidents, divorces and tax problems",
     "short": "From First Text to Signed Retainer",

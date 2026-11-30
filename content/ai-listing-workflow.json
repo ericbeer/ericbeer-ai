@@ -1,0 +1,68 @@
+{
+ "key": "eeae3c8143",
+ "intro": "<p><b>How a real estate agent's website prices the home, writes the listing, and markets it, and only brings you in when it needs you. Every step, every prompt.</b></p><p>Built for listing agents and small teams, and for anyone who builds AI systems for agents.</p>",
+ "free": [
+  {
+   "title": "What you need",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Piece</th><th>Use</th><th>Options</th></tr><tr><td>A workflow tool</td><td>Runs the agents and passes data between them</td><td>n8n, Make, Zapier</td></tr><tr><td>An AI model that reads photos</td><td>Comps, MLS copy, Fair Housing check, emails</td><td>Claude or ChatGPT, through the workflow tool</td></tr><tr><td>Sold data</td><td>Comps</td><td>Your MLS export or API, public records</td></tr><tr><td>CRM + texting + calendar</td><td>Leads, past clients, buyers, showings</td><td>Follow Up Boss, kvCORE, or GoHighLevel</td></tr><tr><td>Design</td><td>Price report and carousel</td><td>Canva (Brand Templates)</td></tr></table></div><p>Fill in this block once. Every prompt below uses it.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>AGENT: <span class=\"fill\">[your name, brokerage]</span><br>MARKET: <span class=\"fill\">[city / neighborhoods you list in]</span><br>PHONE: <span class=\"fill\">[number]</span><br>BRAND: <span class=\"fill\">[colors, logo, tone: warm, local, plain English]</span><br>COMP RULES: sold within 0.5 mile, last 6 months; widen to 1 mile if fewer than 5 good comps</div>"
+  },
+  {
+   "title": "Step 1. The lead (your website)",
+   "body": "<p>A \"What's my home worth?\" form: address, beds, baths, square feet, condition, name, mobile, and a checkbox to receive texts. It starts the workflow.</p>"
+  },
+  {
+   "title": "Step 2. The comps agent",
+   "body": "<p>Pull every sale within half a mile from the last six months from your MLS export or public records.</p>"
+  },
+  {
+   "title": "Step 3. The filter agent drops bad comps",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Here is the subject home: <span class=\"fill\">[SUBJECT]</span> and these sales: <span class=\"fill\">[SALES]</span>.<br>Drop any sale that is not a fair comparison: oversized or double lot, full renovation, non-arm's-length (family) sale, different property type.<br>Return JSON: {\"kept\": <span class=\"fill\">[...]</span>, \"dropped\": <span class=\"fill\">[{\"address\": \"...\", \"reason\": \"...\"}]</span>}<br>If fewer than 5 are kept, return {\"widen\": true}.</div><p><b>Fix branch:</b> <code>widen: true</code> re-runs Step 2 at one mile.</p>"
+  },
+  {
+   "title": "Step 4. The adjust agent shows the math",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Adjust each kept comp to the subject home for beds, baths, square feet and garage, using these values: <span class=\"fill\">[YOUR ADJUSTMENT VALUES]</span>.<br>Show the math for every comp on one line. Then give a price range from the adjusted values.<br>Return JSON: {\"comps\": <span class=\"fill\">[{\"address\": \"...\", \"sold\": 0, \"adjustments\": \"...\", \"adjusted\": 0}]</span>, \"low\": 0, \"high\": 0}</div><p><b>Fix branch:</b> if the range is wider than 5%, send it to you to set the range before anything goes out.</p>"
+  },
+  {
+   "title": "Step 5. The price report",
+   "body": "<p>Fill your Canva brand template with the range, the comps and the math. Text her the link: \"Here's what your home is worth, with the homes it's based on. Want to talk through it?\"</p>"
+  },
+  {
+   "title": "Step 6. You win the listing: the listing agent reads every photo",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Label each photo with the room and 3 features you can see (for example: kitchen, white quartz counters, big island, pendant lights).<br>Flag any photo that is blurry or dark.<br>Return JSON: <span class=\"fill\">[{\"file\": \"...\", \"room\": \"...\", \"features\": [...]</span>, \"retake\": true|false}]</div><p><b>Fix branch:</b> a <code>retake</code> photo texts your photographer for a new one.</p>"
+  },
+  {
+   "title": "Step 7. The MLS description",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Write the MLS description for <span class=\"fill\">[ADDRESS]</span> using only features seen in the photos: <span class=\"fill\">[FEATURES]</span>.<br>Under <span class=\"fill\">[CHARACTER LIMIT]</span> characters. Describe the home, never the buyer.</div>"
+  },
+  {
+   "title": "Step 8. The Fair Housing check",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Check every line of this listing for Fair Housing problems: anything that describes who should live there (families, singles, age, religion, disability, race, national origin, sex) instead of the home.<br>Return each flagged line, why, and a rewrite that describes the property.<br>If you are not sure about a line, mark it \"review\".</div><p><b>Fix branch:</b> \"review\" lines go to you before anything is published. Example: \"Perfect for young families\" becomes \"Three bedrooms upstairs and a fenced yard.\"</p>"
+  },
+  {
+   "title": "Step 9. Market it",
+   "body": "<ul><li><b>Carousel:</b> pick the 10 best photos and fill your Canva carousel template.</li><li><b>Just listed email:</b> one per person, in your words, to every past client and every CRM buyer searching that area.</li><li><b>Open house:</b> posts for Instagram and Facebook, and the invite.</li></ul>"
+  },
+  {
+   "title": "Step 10. You approve one list",
+   "body": "<p>Everything above lands in one message: price report, MLS description, Fair Housing check, carousel, emails, open house posts. Nothing goes out until you reply \"approve\". Reply with a change instead, and it fixes it and sends the list back.</p>"
+  },
+  {
+   "title": "Step 11. Showings",
+   "body": "<p>After the open house, text every visitor who signed in: \"Thanks for coming Saturday! Want a private showing?\" Yes replies book straight onto your calendar.</p>"
+  },
+  {
+   "title": "Step 12. Reviews",
+   "body": "<p>When it closes, ask how you did. Happy: send your Google review link. Not happy: it alerts you right away; you call and make it right, then the review link goes out.</p>"
+  },
+  {
+   "title": "Want this built for your business?",
+   "body": "<p>Do it yourself with this guide, or let us do the heavy lifting.</p><div class=\"prompt\"><span class=\"tag\">Want this built for your business?</span>Tell us about your business and book a free call. We'll show you the AI workflow that fits, then build it with you or for you. <a href=\"/workflow/?kw=listing\">Tell us about your business &rarr;</a></div>"
+  }
+ ],
+ "locked": [
+  "The exact n8n and Make builds for every agent in this workflow",
+  "Prompts tuned to your business, ready to paste",
+  "How to connect it to your CRM, texting and calendar",
+  "Live calls: we build your first workflow together"
+ ]
+}
