@@ -1,5 +1,55 @@
 [
   {
+    "slug": "first-text-to-signed-retainer",
+    "title": "From First Text to Signed Retainer: one AI workflow for car accidents, divorces and tax problems",
+    "short": "From First Text to Signed Retainer",
+    "blurb": "Your law firm takes more than one kind of case? The full AI workflow from the reel: one front door, an intake and routing agent, three branches, then the same flow to a signed retainer, onboarding and reviews. Every prompt, every rule.",
+    "keyword": "RETAINER",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/retainer-cover.png",
+    "inside": [
+      "Part 1. The idea",
+      "Part 2. What you need",
+      "Part 3. The front door (no AI)",
+      "Part 4. Intake + routing (the one smart decision)",
+      "Part 5. The three branches (different questions, same output)",
+      "Part 6. The shared flow (same for everyone)",
+      "Part 7. When something breaks",
+      "Part 8. Make it yours",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "front-desk-that-thinks",
+    "title": "The Front Desk That Thinks: where AI actually goes in your business",
+    "short": "The Front Desk That Thinks",
+    "blurb": "You know you need AI but not where it goes? The full build from the reel, on a dental office: the business card test, checklist workflows, one AI router, emergencies, a booking agent, FAQ answers and what to do when something breaks.",
+    "keyword": "BUILD",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/front-desk-cover.png",
+    "inside": [
+      "Part 1. The idea in one page",
+      "Part 2. What you need",
+      "Part 3. Workflow 1: the booking checklist (no AI)",
+      "Part 4. Workflow 2: the AI router (the one decision)",
+      "Part 5. Workflow 3: emergencies",
+      "Part 6. The booking agent (the one place an agent makes several decisions)",
+      "Part 7. Workflow 4: FAQ answers",
+      "Part 8. Calendar and texting connections",
+      "Part 9. When something breaks",
+      "Part 10. Make it yours (any business)",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
     "slug": "plumbing-emergency-playbook",
     "title": "The Plumbing Emergency Playbook: AI that handles every emergency, from one photo",
     "short": "The Plumbing Emergency Playbook",
