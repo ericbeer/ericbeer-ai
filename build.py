@@ -42,8 +42,9 @@ def head(title, desc, path, extra=""):
 
 
 def nav(active):
-    items = [("/", "Home"), ("/guides/", "Free guides"), ("/#work-with-eric", "Work with Eric"), ("/contact/", "Contact")]
-    lis = "".join(f'<li><a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a></li>' for h, t in items)
+    items = [("/", "Home"), ("/guides/", "Free guides"), ("/contact/", "Contact")]
+    lis = "".join(f'<li class="nav-{t.split()[0].lower()}"><a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a></li>' for h, t in items)
+    lis += f'<li><a class="nav-cta" href="/workflow/"{" aria-current=page" if active == "/workflow/" else ""}>Book a free call</a></li>'
     return f'<header class="nav"><div class="wrap"><a class="brand" href="/">Eric Beer<span>.</span></a><nav aria-label="Main"><ul>{lis}</ul></nav></div></header>'
 
 
@@ -208,7 +209,7 @@ home = head("Eric Beer | AI teams for business owners", "Free guides, prompts an
 <div class="tag">AI teams for business owners, no tech required</div>
 <p class="lead">I help business owners put AI agents to work: more leads, faster follow-up, less busywork. No coding and no 50 tools. Just the exact prompts, systems and agent teams I use to run my own business, broken down so you can copy them.</p>
 <div class="cta-row"><a class="btn btn-primary" href="#newsletter">Get the newsletter</a><a class="btn btn-ghost" href="/guides/">Browse free guides</a></div>
-<div class="script ps" style="font-size:24px">p.s. want us to build it for you? <a href="#work-with-eric">work with me</a> &rarr;</div>
+<div class="script ps" style="font-size:24px">p.s. want us to build it for you? <a href="/workflow/">book a free call</a> &rarr;</div>
 <div class="pills"><span class="pill"><b>20+ yrs</b> in performance marketing</span><span class="pill">founder of <b>BeChosen</b></span><span class="pill">runs his business with an <b>AI team</b></span></div>
 </div>
 <div><figure class="polaroid"><span class="tape"></span><img src="/assets/eric-hero.jpg" alt="Eric Beer" width="720" height="900"><span class="sticker">AI obsessed</span><figcaption class="cap">building my AI team</figcaption></figure></div>
@@ -284,6 +285,15 @@ def full_access_card(g):
 <a class="btn btn-gold" href="{SKOOL_URL}">{SKOOL_CTA} &rarr;</a></div>"""
 
 
+def call_box(g):
+    kw = g.get("keyword", "").lower()
+    href = "/workflow/" + (f"?kw={kw}" if kw else "")
+    return f"""<div class="call-box"><div class="script">want it built for you?</div>
+<h3>Book a free call</h3>
+<p>Tell us about your business in 2 minutes, then pick a time. We'll show you the AI workflow that fits, and build it with you or for you.</p>
+<a class="btn btn-primary" href="{href}">Tell us about your business &rarr;</a></div>"""
+
+
 def unlock_block(g, c):
     locked = "".join(f"<li>{e(x)}</li>" for x in c["locked"])
     bars = "".join('<span class="bar" style="width:%d%%"></span>' % w for w in (96, 88, 92, 70, 95, 84, 60, 90, 78))
@@ -326,6 +336,7 @@ for g in G:
 <p><a class="btn btn-gold" href="/g/{g['slug']}-{c['key']}/">Open the guide &rarr;</a></p>
 <p style="font-size:14px;color:#C9C2B3;margin:14px 0 0">You're also on my short daily email with what I'm building with AI. Unsubscribe anytime.</p>
 </div>
+{call_box(g)}
 <figure class="cover" style="margin:28px 0 0"><img src="{g['cover']}" alt="Cover of {e(g['short'])}"></figure>
 </div>
 </div></section>
@@ -349,6 +360,7 @@ for g in G:
 <div class="script">your free guide</div>
 <h1>{e(g['title'])}</h1>
 <div class="gintro">{c['intro']}</div>
+{call_box(g)}
 {free}
 {unlock_block(g, c)}
 </article>
@@ -357,7 +369,7 @@ for g in G:
 <div class="script">keep going</div>
 <h2>More free guides</h2>
 <div class="cards">{''.join(card(x) for x in G if x['slug'] != g['slug'])}<div class="card soon"><div class="script">new guides every week</div><p><a href="/guides/">See the library</a></p></div></div>
-<p style="margin-top:24px"><a class="btn btn-primary" href="/">Explore ericbeer.ai</a> <a class="btn btn-ghost" href="/#newsletter">Get the newsletter</a> <a class="btn btn-ghost" href="/#work-with-eric">Work with Eric</a></p>
+<p style="margin-top:24px"><a class="btn btn-primary" href="/">Explore ericbeer.ai</a> <a class="btn btn-ghost" href="/#newsletter">Get the newsletter</a> <a class="btn btn-ghost" href="/workflow/">Book a free call</a></p>
 </div></section>
 {watch_section()}
 </main>
