@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "I Built My Plumber an AI Workflow (Here's the Whole Thing)",
+      "cover": "/assets/videos/yt-CTLVBvvncHQ.jpg",
+      "published": "2026-11-30",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/CTLVBvvncHQ"
+      }
+    },
+    {
       "title": "Do you tell ChatGPT your secrets? (3 settings to change)",
       "cover": "/assets/videos/yt-JnE1sdu5xEE.jpg",
       "published": "2026-11-25",
