@@ -1,0 +1,56 @@
+{
+ "key": "f49659230c",
+ "intro": "<p><b>How a dental practice answers every call, books new patients, fills same-day cancellations and brings patients back, and only brings you in when it needs you. Every step, every prompt.</b></p><p>Built for dental practices, and for anyone who builds AI systems for them.</p>",
+ "free": [
+  {
+   "title": "What you need",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Piece</th><th>Use</th><th>Options</th></tr><tr><td>An AI voice + text agent</td><td>Answers every call and text, 24/7</td><td>GoHighLevel Voice AI, Retell, Vapi</td></tr><tr><td>A workflow tool</td><td>Runs the agents and passes data between them</td><td>n8n, Make, Zapier, GHL workflows</td></tr><tr><td>An AI model</td><td>Reads the insurance card, writes the texts</td><td>Claude or ChatGPT, through the workflow tool</td></tr><tr><td>Practice software</td><td>Schedule, patients, treatment plans</td><td>Your practice management software</td></tr><tr><td>Secure texting + forms</td><td>Card photos, forms, reminders</td><td>A HIPAA-ready texting and forms tool</td></tr></table></div><p><b>HIPAA first:</b> use only tools that will sign a BAA (business associate agreement). Texts carry times and links, never health details. Card photos and forms go through a secure link, not a plain text.</p><p>Fill in this block once. Every prompt below uses it.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>PRACTICE: <span class=\"fill\">[practice name]</span><br>HOURS: <span class=\"fill\">[days and hours]</span>, LUNCH: <span class=\"fill\">[time]</span><br>NEW PATIENT VISIT: <span class=\"fill\">[length + which chairs/providers]</span><br>INSURANCE WE TAKE: <span class=\"fill\">[plans]</span><br>FRONT DESK: <span class=\"fill\">[name + who gets tasks]</span><br>TONE: warm, quick, plain English</div>"
+  },
+  {
+   "title": "Step 1. AI answers on the first ring",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>You are the front desk for <span class=\"fill\">[PRACTICE]</span> when the team is busy or out.<br>1. If they describe severe swelling, trouble breathing or heavy bleeding, tell them to call 911 or go to the ER now.<br>2. Ask: new or existing patient, and the reason for the visit in a few words.<br>3. Text them a secure link to send a photo of the front and back of their insurance card.<br>4. Get name, date of birth and callback number.<br>Never give clinical advice. Never quote a price.</div><p><b>Fix branch:</b> card too blurry to read? \"Can you send one more photo, a little closer?\"</p>"
+  },
+  {
+   "title": "Step 2. The insurance agent",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>From this insurance card photo: <span class=\"fill\">[PHOTO]</span><br>Pull: plan name, member ID, group number, subscriber name.<br>Return JSON: {\"plan\": \"...\", \"member_id\": \"...\", \"group\": \"...\", \"readable\": true|false}</div><p>Then run the eligibility check in your practice software or clearinghouse and save: in network, cleanings covered, % on fillings, deductible left. <b>Fix branch:</b> can't verify it? Create a task for [FRONT DESK] to call the insurer, and still book the visit.</p>"
+  },
+  {
+   "title": "Step 3. The booking agent",
+   "body": "<p>Book the new patient visit in the first open [NEW PATIENT VISIT] slot, then text the forms link: \"You're booked at [PRACTICE], [DAY] at [TIME]. Please fill out your forms before you come in: [LINK].\" <b>Fix branch:</b> no opening this week? Add her to the waitlist and book the first open time.</p>"
+  },
+  {
+   "title": "Step 4. The fill agent (same-day cancellations)",
+   "body": "<p>When a visit is cancelled, text the waitlist in order: \"A [TIME] opening just came up today at [PRACTICE]. Reply YES to take it.\" First YES gets it; everyone else gets \"It's been filled, you're still on the list.\" <b>Fix branch:</b> nobody takes it in 20 minutes? Offer it to patients who are due for a cleaning.</p>"
+  },
+  {
+   "title": "Step 5. The reminder agent",
+   "body": "<p>Confirm every visit two days before and again that morning. Reply C to confirm, R to reschedule. <b>Fix branch:</b> no-show? Text a link to rebook the same day.</p>"
+  },
+  {
+   "title": "Step 6. The treatment agent",
+   "body": "<p>Every evening, pull treatment plans that were recommended but not booked.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write a short, friendly text from <span class=\"fill\">[PRACTICE]</span> to <span class=\"fill\">[FIRST NAME]</span> about booking the visit Dr. <span class=\"fill\">[NAME]</span> recommended.<br>No diagnosis, no procedure names, no prices in the text. Include the booking link: <span class=\"fill\">[LINK]</span>.</div><p><b>Fix branch:</b> not booked? Follow up in a week, then in a month, then give the front desk a call task.</p>"
+  },
+  {
+   "title": "Step 7. The recall agent",
+   "body": "<p>Six months after each cleaning, text a booking link for the next one. No reply in a week? One more text, then a call task.</p>"
+  },
+  {
+   "title": "Step 8. Reviews",
+   "body": "<p>After each visit, ask how it went. Happy: send your Google review link. Not happy: alert the owner right away; they call and make it right, then the review link goes out. Never mention anything clinical in a review reply.</p>"
+  },
+  {
+   "title": "Step 9. The nightly report",
+   "body": "<p>One message every night: every call, every new patient, every filled cancellation, every no-show, and every open treatment plan.</p>"
+  },
+  {
+   "title": "Want this built for your business?",
+   "body": "<p>Do it yourself with this guide, or let us do the heavy lifting.</p><div class=\"prompt\"><span class=\"tag\">Want this built for your practice?</span>Tell us about your practice and book a free call. We'll show you the AI workflow that fits, then build it with you or for you. <a href=\"/ai/dental/#book\">Tell us about your practice &rarr;</a></div>"
+  }
+ ],
+ "locked": [
+  "The exact n8n and Make builds for every agent in this workflow",
+  "Prompts tuned to your business, ready to paste",
+  "How to connect it to your CRM, texting and calendar",
+  "Live calls: we build your first workflow together"
+ ]
+}

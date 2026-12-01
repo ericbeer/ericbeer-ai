@@ -1,0 +1,173 @@
+[
+ {
+  "slug": "dental",
+  "name": "Dental practices",
+  "noun": "dental practice",
+  "keyword": "CHAIR",
+  "industry": "Dental practice",
+  "title": "AI for Dental Practices: Answer Every Call and Fill Every Chair | Eric Beer",
+  "desc": "How a dental practice uses AI to answer every call, check insurance, book new patients, fill same-day cancellations and run recall. Watch the workflow, get the free guide, or have us build it for you.",
+  "h1": "Every missed call at lunch is an empty chair",
+  "sub": "AI answers every call, books new patients, fills cancellations from your waitlist, and only brings your team in when it needs them.",
+  "guide": "ai-dental-front-desk-workflow",
+  "guide_title": "The AI Dental Front Desk Workflow",
+  "wins": [
+   ["Every call answered", "Lunch, after hours and weekends: AI picks up on the first ring and books the visit."],
+   ["Cancellations filled", "A patient cancels at 8 AM and your waitlist fills the chair by 8:20."],
+   ["Patients come back", "Reminders, treatment-plan follow-up and six-month recall run on their own."]
+  ],
+  "steps": [
+   ["AI answers on the first ring", "asks why she's calling and texts a secure link for her insurance card.", "Card too blurry? It asks for a new photo."],
+   ["The insurance agent checks coverage", "in network, cleanings covered, the percentage on fillings.", "Can't verify it? Your front desk gets a task."],
+   ["The booking agent books the visit", "and texts the new-patient forms ahead of time.", "No opening this week? Waitlist plus the first open time."],
+   ["The fill agent handles cancellations", "texting your waitlist the moment a time opens up.", "Nobody takes it? It goes to patients due for a cleaning."],
+   ["The reminder agent confirms every visit", "two days before and the morning of.", "No-show? A rebook link goes out the same day."],
+   ["Treatment plans and recall", "follow-ups on care that was recommended but not booked, and the next cleaning six months out.", ""],
+   ["Reviews and a nightly report", "happy patients get your Google link; unhappy ones go to you first.", ""]
+  ],
+  "addons": ["Insurance verification", "Waitlist and same-day fill", "Recall and reactivation", "Treatment-plan follow-up", "Review engine", "New-patient forms by text"],
+  "faqs": [
+   ["How can a dental practice use AI to answer calls?", "An AI voice agent answers when your team is busy or out, asks why the patient is calling, collects their details and insurance card through a secure link, and books the visit into your schedule. Anything it can't handle becomes a task for your front desk."],
+   ["Is this HIPAA-compliant?", "We build it only with tools that sign a BAA, keep health details out of plain texts, and send card photos and forms through secure links. Your practice stays responsible for its HIPAA program; we set the workflow up to fit it."],
+   ["Will it work with my practice software?", "We connect to the scheduling and patient software you already use wherever it allows it. If something can't connect, we'll tell you on the call and show you the workaround."],
+   ["Can AI fill same-day cancellations?", "Yes. When a visit is cancelled, the fill agent texts your waitlist in order and books the first person who says yes, then tells everyone else the time is taken."]
+  ]
+ },
+ {
+  "slug": "restoration",
+  "name": "Restoration companies",
+  "noun": "restoration company",
+  "keyword": "FLOOD",
+  "industry": "Damage restoration",
+  "title": "AI for Restoration Companies: Answer the 2 AM Call and Dispatch Your Crew | Eric Beer",
+  "desc": "How a water damage restoration company uses AI to answer every after-hours call, triage the photo, dispatch the closest crew, build the adjuster report and get paid. Watch the workflow or have us build it.",
+  "h1": "The job goes to whoever answers first",
+  "sub": "AI answers the 2 AM call, reads the photo, dispatches your closest crew, builds the claim, and only brings you in when it needs you.",
+  "guide": "ai-water-damage-workflow",
+  "guide_title": "The AI Water Damage Workflow",
+  "wins": [
+   ["The 2 AM call answered", "First ring, with shutoff steps and a photo request, so she doesn't call the next company on Google."],
+   ["Crew on the way in minutes", "Triage and dispatch happen while she's still on the line."],
+   ["Claims that get paid", "One job file, a full adjuster report, and invoice follow-up until it's paid."]
+  ],
+  "steps": [
+   ["AI answers on the first ring", "walks her through the water shutoff and asks for a photo.", "Too dark? It asks for one with the lights on."],
+   ["The triage agent reads the photo", "clean, gray or black water, how many rooms, a wet ceiling.", "Not sure? Your on-call manager makes the call."],
+   ["The dispatch agent books your closest crew", "and texts her the tech's photo and arrival time.", "No crew free? It calls you."],
+   ["The job file agent", "puts every moisture reading, photo and answer in one file.", ""],
+   ["The insurance agent builds the adjuster report", "every room, reading and photo, plus the cause of loss.", "Adjuster wants more? Your crew gets a checklist."],
+   ["Drying checks and invoicing", "daily readings and updates, then the invoice and follow-up until paid.", "Not paid in 30 days? It flags you."],
+   ["Reviews and a nightly report", "every call, crew, claim and dollar in one message.", ""]
+  ],
+  "addons": ["After-hours call answering", "Photo triage", "Crew dispatch", "Adjuster reports", "Invoice follow-up", "Review engine"],
+  "faqs": [
+   ["How can a restoration company use AI for after-hours calls?", "An AI voice agent answers on the first ring, tells the caller how to stop the water, asks for photos, and passes the job to triage and dispatch, so a crew is booked before she calls anyone else."],
+   ["What about emergencies and safety?", "The agent asks about danger first. If anyone is hurt or water is near electrical, it tells them to stay out of that area and call 911."],
+   ["Can it help with insurance claims?", "Yes. It collects readings and photos into one job file and drafts the adjuster report for your team to check. It never guesses about coverage."],
+   ["Will it work with my job software?", "We connect to the CRM or restoration software you use wherever it allows it. If something can't connect, we'll tell you on the call."]
+  ]
+ },
+ {
+  "slug": "plumbing",
+  "name": "Plumbers and home services",
+  "noun": "plumbing company",
+  "keyword": "PLUMBER",
+  "industry": "Plumbing / home services",
+  "title": "AI for Plumbers: Answer Every Call, Triage the Photo and Book the Truck | Eric Beer",
+  "desc": "How a plumbing or home services company uses AI to answer every call, read the customer's photo, decide emergency or routine, book the closest truck and follow up. Watch the workflow or have us build it.",
+  "h1": "Every missed call is a job for the next plumber",
+  "sub": "AI answers every call, reads the customer's photo, sends the closest truck for emergencies, quotes the routine jobs, and only brings you in when it needs you.",
+  "guide": "plumbing-emergency-playbook",
+  "guide_title": "The Plumbing Emergency Playbook",
+  "wins": [
+   ["Every call answered", "Nights, weekends and while your techs are under a sink."],
+   ["The right job, the right truck", "AI reads the photo and video, then routes it: emergency, routine or leak hunt."],
+   ["Paid and reviewed", "Invoice by text, the review ask, and one report every night."]
+  ],
+  "steps": [
+   ["The customer sends a photo and video", "from your website or by text.", ""],
+   ["The triage agent reads it", "and picks the path: emergency, routine, or leak hunt.", ""],
+   ["Emergency: shutoff steps and dispatch", "she gets shutoff steps by text, and the closest truck is booked.", ""],
+   ["Routine: a quote and a booking", "a price range, a time on the calendar, and follow-up until she replies.", "No reply? It follows up for you."],
+   ["Cold snap: the weather agent", "texts past customers who opted in before pipes freeze.", ""],
+   ["Intake, invoice and reviews", "your tech knows the job before arriving, she pays by text, and happy customers get your Google link.", "Not happy? It goes to you first."],
+   ["A nightly report", "every call, job, invoice and review in one message.", ""]
+  ],
+  "addons": ["24/7 call answering", "Photo and video triage", "Dispatch and arrival texts", "Quote follow-up", "Weather alerts to past customers", "Review engine"],
+  "faqs": [
+   ["How can a plumbing company use AI?", "AI answers calls and texts, asks for a photo or video of the problem, decides whether it's an emergency, sends shutoff steps, and books the closest available truck or a routine visit."],
+   ["Does AI give prices?", "Only the ranges you approve. Anything outside them goes to you."],
+   ["Will it work with my scheduling software?", "We connect to the field service or CRM software you already use wherever it allows it, and tell you on the call if anything can't connect."],
+   ["Can it text my past customers?", "Only customers who agreed to get texts from you. Cold texts to people who never opted in aren't allowed."]
+  ]
+ },
+ {
+  "slug": "real-estate",
+  "name": "Real estate agents",
+  "noun": "real estate business",
+  "keyword": "LISTING",
+  "industry": "Real estate",
+  "title": "AI for Real Estate Agents: Comps, Price Reports and Listings in Minutes | Eric Beer",
+  "desc": "How a real estate agent uses AI to answer 'what's my home worth?' leads with comps and a price report, write the listing, check Fair Housing, build the marketing and book showings, all waiting for your OK.",
+  "h1": "\"What's my home worth?\" leads go cold in an hour",
+  "sub": "AI pulls the comps, sends the price report, writes the listing and builds the marketing, and nothing goes out until you approve it.",
+  "guide": "ai-listing-workflow",
+  "guide_title": "The AI Listing Workflow",
+  "wins": [
+   ["Price reports in minutes", "Comps pulled, bad ones dropped, the math shown, a branded report sent."],
+   ["Listings written for you", "Every photo labeled, the MLS description drafted and Fair Housing checked."],
+   ["You approve one list", "Nothing goes out until you say so."]
+  ],
+  "steps": [
+   ["A homeowner asks what her home is worth", "on your website.", ""],
+   ["The comps agent pulls nearby sales", "and the filter agent drops the ones that don't match.", "Too few comps? It widens the search."],
+   ["The adjust agent shows the math", "then sends a branded price report.", "Range too wide? You make the call."],
+   ["You win the listing", "the listing agent reads every photo and drafts the MLS description.", "Blurry photo? It asks your photographer."],
+   ["The Fair Housing check", "flags phrases to fix before anything goes out.", "Unsure? You review it."],
+   ["The marketing", "carousel, just-listed emails and open house posts, all on one approval list.", ""],
+   ["Showings and reviews", "follow-up with open house visitors, booked showings and the review ask.", ""]
+  ],
+  "addons": ["Home value lead follow-up", "Price reports", "Listing copy and Fair Housing check", "Listing marketing", "Open house follow-up", "Review engine"],
+  "faqs": [
+   ["How can a real estate agent use AI?", "AI can answer home value leads with comps and a price report, write listing descriptions from your photos, check the copy for Fair Housing issues, draft the marketing, and follow up with open house visitors."],
+   ["Does anything go out without me?", "No. Everything lands on one approval list, and nothing is sent until you approve it."],
+   ["Is the price report accurate?", "It shows every comp and every adjustment, so you can check the math. When the range is too wide, it sends it to you to decide."],
+   ["Does it check Fair Housing?", "It flags phrases that could be a problem so you can fix them. You stay responsible for the final copy."]
+  ]
+ },
+ {
+  "slug": "attorneys",
+  "name": "Law firms",
+  "noun": "law firm",
+  "keyword": "BOOKED",
+  "industry": "Law firm",
+  "title": "AI for Law Firms: Intake at 9 PM and Consultations Booked | Eric Beer",
+  "desc": "How a law firm uses AI to do intake around the clock, read accident photos and reports, book the consultation, follow up and get the retainer signed. Watch the workflow, get the free guide, or have us build it.",
+  "h1": "The client signs with the firm that answers first",
+  "sub": "Your website does intake at 9 PM, sorts the case, books the consultation and follows up, and only brings an attorney in when it should.",
+  "guide": "website-books-injury-clients",
+  "guide_title": "The Website That Books Injury Clients",
+  "guide2": ["first-text-to-signed-retainer", "From First Text to Signed Retainer"],
+  "wins": [
+   ["Intake around the clock", "Photos, the police report and three questions, at 9 PM or 9 AM."],
+   ["Consultations booked", "Strong cases go to an attorney's calendar by text in 30 seconds."],
+   ["Retainers signed", "Follow-up until she replies, then the retainer signed on her phone."]
+  ],
+  "steps": [
+   ["She uploads photos and the police report", "on your website, at 9 PM.", ""],
+   ["The intake agent reads them", "and asks three questions, one text at a time.", "Can't read the report? It asks for a clearer photo."],
+   ["The case agent sorts it", "strong case to an attorney; not a fit gets a guide and a referral.", ""],
+   ["Booking by text", "a consultation time in 30 seconds, plus an after-crash checklist.", ""],
+   ["Follow-up and one case file", "until she replies, with everything in one place.", ""],
+   ["The retainer, signed on her phone", "then records requested automatically.", ""],
+   ["Reviews and new FAQ pages", "checked by a compliance agent before anything is published.", ""]
+  ],
+  "addons": ["24/7 website intake", "Case screening", "Consultation booking", "Retainer e-sign", "Records requests", "Review engine"],
+  "faqs": [
+   ["How can a law firm use AI for intake?", "AI can collect the facts, photos and documents from a potential client at any hour, ask follow-up questions, sort the case by your criteria, and book the consultation with an attorney."],
+   ["Does the AI give legal advice?", "No. It collects information and books the consultation. It never gives legal advice or estimates what a case is worth; your attorneys do that."],
+   ["What about bar advertising rules?", "Client-facing pages and messages go through a compliance check, and your firm reviews them against your state's rules before they're used."],
+   ["Will it work with my case management software?", "We connect to the intake and case management tools you use wherever they allow it, and tell you on the call if anything can't connect."]
+  ]
+ }
+]

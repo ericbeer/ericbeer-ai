@@ -1,5 +1,31 @@
 [
   {
+    "slug": "ai-dental-front-desk-workflow",
+    "title": "The AI Dental Front Desk Workflow: answer every call, book new patients and fill every chair",
+    "short": "The AI Dental Front Desk Workflow",
+    "blurb": "Still missing calls at lunch? The full AI workflow from the reel for dental practices: the first-ring answer, insurance check, booking, same-day cancellation fills, reminders, treatment-plan follow-up, recall, reviews and a nightly report. HIPAA-aware. Every prompt.",
+    "keyword": "CHAIR",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/dental-front-desk-cover.png",
+    "inside": [
+      "What you need",
+      "Step 1. AI answers on the first ring",
+      "Step 2. The insurance agent",
+      "Step 3. The booking agent",
+      "Step 4. The fill agent (same-day cancellations)",
+      "Step 5. The reminder agent",
+      "Step 6. The treatment agent",
+      "Step 7. The recall agent",
+      "Step 8. Reviews",
+      "Step 9. The nightly report",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
     "slug": "ai-water-damage-workflow",
     "title": "The AI Water Damage Workflow: answer the 2 AM call, dispatch the crew, build the claim and get paid",
     "short": "The AI Water Damage Workflow",
