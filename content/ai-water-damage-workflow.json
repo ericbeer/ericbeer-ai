@@ -1,0 +1,56 @@
+{
+ "key": "cc01986a27",
+ "intro": "<p><b>How a restoration company answers the 2 AM call, dispatches the crew, builds the claim and gets paid, and only brings you in when it needs you. Every step, every prompt.</b></p><p>Built for water damage and restoration companies, and for anyone who builds AI systems for them.</p>",
+ "free": [
+  {
+   "title": "What you need",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Piece</th><th>Use</th><th>Options</th></tr><tr><td>An AI voice + text agent</td><td>Answers every call and text, 24/7</td><td>GoHighLevel Voice AI, Retell, Vapi</td></tr><tr><td>A workflow tool</td><td>Runs the agents and passes data between them</td><td>n8n, Make, Zapier, GHL workflows</td></tr><tr><td>An AI model that reads photos</td><td>Triage, job file, adjuster report</td><td>Claude or ChatGPT, through the workflow tool</td></tr><tr><td>Job software</td><td>Jobs, crews, readings, invoices</td><td>Your CRM or restoration job software</td></tr><tr><td>Calendar + texting</td><td>Dispatch, ETAs, updates</td><td>GoHighLevel, or your phone system</td></tr></table></div><p>Fill in this block once. Every prompt below uses it.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>COMPANY: <span class=\"fill\">[your company]</span><br>SERVICE AREA: <span class=\"fill\">[cities / zip codes]</span><br>ON-CALL: <span class=\"fill\">[manager name + mobile]</span>, BACKUP CREW: <span class=\"fill\">[names]</span><br>CREWS: <span class=\"fill\">[names, home base, what each truck carries]</span><br>TONE: calm, fast, plain English</div>"
+  },
+  {
+   "title": "Step 1. AI answers on the first ring",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>You are the after-hours line for <span class=\"fill\">[COMPANY]</span>. Stay calm and fast.<br>1. Ask if anyone is hurt and if water is near outlets or the electrical panel. If yes, tell them to stay out of that room and call 911 for any danger.<br>2. Walk them through shutting off the main water valve.<br>3. Ask for a photo or short video of the water and the ceiling or floor.<br>4. Get name, address, callback number, and whether they have homeowner's insurance.</div><p><b>Fix branch:</b> too dark to read? \"Can you turn on the lights and send one more?\"</p>"
+  },
+  {
+   "title": "Step 2. The triage agent",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>From this photo/video and the caller's answers: <span class=\"fill\">[PHOTOS]</span> <span class=\"fill\">[ANSWERS]</span><br>Return JSON: {\"source\": \"...\", \"water\": \"clean\" | \"gray\" | \"black\" | \"unsure\", \"rooms\": 0, \"ceiling\": true|false, \"urgency\": \"now\" | \"morning\"}</div><p><b>Fix branch:</b> <code>\"water\": \"unsure\"</code> goes to the on-call manager to decide.</p>"
+  },
+  {
+   "title": "Step 3. The dispatch agent",
+   "body": "<p>Book the closest available crew, then text the homeowner: \"[TECH] from [COMPANY] is on the way. Arriving about [TIME].\" with the tech's photo. <b>Fix branch:</b> no crew free? Call the owner, who wakes up the backup crew.</p>"
+  },
+  {
+   "title": "Step 4. The job file agent",
+   "body": "<p>Put the call recording summary, her photos, the crew's moisture readings and photos, and the triage result into one job in your CRM.</p>"
+  },
+  {
+   "title": "Step 5. The adjuster report",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Build a photo report for the insurance adjuster from this job file: <span class=\"fill\">[JOB]</span><br>Sections: cause of loss, every affected room, every moisture reading with date and location, photos labeled by room, equipment placed.<br>Plain, factual, no guesses about coverage.</div><p><b>Fix branch:</b> adjuster asks for more? Text the crew a checklist of what to shoot, then send the update the same day.</p>"
+  },
+  {
+   "title": "Step 6. The drying agent",
+   "body": "<p>Every morning: log the new readings, compare them to the dry goal, and text the homeowner a short update. <b>Fix branch:</b> still wet? Keep the equipment another day and tell the crew.</p>"
+  },
+  {
+   "title": "Step 7. Invoice",
+   "body": "<p>Bill the insurance company (or the homeowner), then follow up every week until paid. <b>Fix branch:</b> not paid in 30 days? Flag the owner.</p>"
+  },
+  {
+   "title": "Step 8. Reviews",
+   "body": "<p>Ask how you did. Happy: send your Google review link. Not happy: alert the owner right away; they call and make it right, then the review link goes out.</p>"
+  },
+  {
+   "title": "Step 9. The nightly report",
+   "body": "<p>One message every night: every call, every crew sent out, every open claim, and every dollar billed and collected.</p>"
+  },
+  {
+   "title": "Want this built for your business?",
+   "body": "<p>Do it yourself with this guide, or let us do the heavy lifting.</p><div class=\"prompt\"><span class=\"tag\">Want this built for your business?</span>Tell us about your business and book a free call. We'll show you the AI workflow that fits, then build it with you or for you. <a href=\"/workflow/?kw=flood\">Tell us about your business &rarr;</a></div>"
+  }
+ ],
+ "locked": [
+  "The exact n8n and Make builds for every agent in this workflow",
+  "Prompts tuned to your business, ready to paste",
+  "How to connect it to your CRM, texting and calendar",
+  "Live calls: we build your first workflow together"
+ ]
+}

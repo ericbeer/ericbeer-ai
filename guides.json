@@ -1,5 +1,31 @@
 [
   {
+    "slug": "ai-water-damage-workflow",
+    "title": "The AI Water Damage Workflow: answer the 2 AM call, dispatch the crew, build the claim and get paid",
+    "short": "The AI Water Damage Workflow",
+    "blurb": "Still missing 2 AM calls? The full AI workflow from the reel for restoration companies: the first-ring answer, photo triage, dispatch, the job file, the adjuster report, daily drying checks, invoicing, reviews and a nightly report. Every prompt.",
+    "keyword": "FLOOD",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + n8n, Make or Zapier",
+    "cover": "/assets/guides/water-damage-cover.png",
+    "inside": [
+      "What you need",
+      "Step 1. AI answers on the first ring",
+      "Step 2. The triage agent",
+      "Step 3. The dispatch agent",
+      "Step 4. The job file agent",
+      "Step 5. The adjuster report",
+      "Step 6. The drying agent",
+      "Step 7. Invoice",
+      "Step 8. Reviews",
+      "Step 9. The nightly report",
+      "Want this built for your business?"
+    ],
+    "featured": true
+  },
+  {
     "slug": "ai-listing-workflow",
     "title": "The AI Listing Workflow: comps, price report, MLS copy and marketing that wait for your OK",
     "short": "The AI Listing Workflow",
