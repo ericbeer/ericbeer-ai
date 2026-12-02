@@ -27,7 +27,7 @@
     if (payload.type === "workflow") { tg.push("workflow-request"); tg.push("lm-ai-workflow"); if (q.want) { payload.want = q.want; tg.push("want-" + String(q.want).toLowerCase()); } if (payload.plan) tg.push("plan-" + payload.plan); if (payload.service) tg.push("service-" + payload.service); }
     if (payload.guide) tg.push("lm-" + payload.guide);
     if (payload.keyword) tg.push("kw-" + String(payload.keyword).toLowerCase());
-    if (payload.type === "lead" || payload.type === "waitlist" || payload.type === "workflow" || payload.type === "newsletter") tg.push("daily-list");
+    if (payload.type === "lead" || payload.type === "waitlist" || payload.type === "workflow" || payload.type === "newsletter") { tg.push("daily-list"); tg.push("weekly-newsletter"); }
     payload.tags = tg.join(", ");
     payload.submitted_at = new Date().toISOString();
     if (WEBHOOK.indexOf("http") !== 0) return Promise.reject(new Error("not-configured"));
@@ -75,7 +75,7 @@
       send(d).then(function () {
         store(false, { first_name: d.first_name, email: d.email, phone: d.phone || (known && known.phone) || "" });
         msg.className = "msg ok";
-        msg.textContent = form.dataset.form === "newsletter" ? "You're in, " + d.first_name + ". Your first email is on the way."
+        msg.textContent = form.dataset.form === "newsletter" ? "You're in, " + d.first_name + ". Look for it Tuesday morning."
           : form.dataset.form === "waitlist" ? "You're on the list, " + d.first_name + ". Watch your inbox for your founding-member price."
           : form.dataset.form === "workflow" ? "Thanks, " + d.first_name + ". Now pick a time for your call."
           : "Done. Your guide is ready below.";

@@ -87,7 +87,7 @@ def lead_form(guide, fid, cta="Send me the guide"):
 {CONSENT}
 <button class="btn btn-primary" type="submit">{cta}</button>
 <div class="msg" role="status" aria-live="polite"></div>
-<p class="note">By signing up you'll join my newsletter: one short email a day with what I'm building with AI. Unsubscribe anytime.</p>
+<p class="note">By signing up you'll join my weekly newsletter, From the Desk of Eric Beer. One email a week. Unsubscribe anytime.</p>
 </form>"""
 
 
@@ -117,19 +117,19 @@ def newsletter_form():
 <div><label for="nl-email">Email</label><input id="nl-email" type="email" name="email" autocomplete="email" required></div>
 <button class="btn btn-gold" type="submit">Get the newsletter</button>
 <div class="msg" role="status" aria-live="polite"></div>
-<p class="note">Free. One short email a day. Unsubscribe anytime.</p>
+<p class="note">Free. One email a week, every Tuesday. Unsubscribe anytime.</p>
 </form>"""
 
 
 # <span id="waitlist"> keeps old /#waitlist links landing here.
 NEWSLETTER = f"""<section class="block" id="newsletter"><span id="waitlist" aria-hidden="true"></span><div class="wrap"><div class="club">
-<div class="script">the Eric Beer newsletter</div>
-<h2>Put AI to work, one email a day</h2>
-<p class="sub" style="color:#C9C2B3">What I'm building with AI in my business, the prompts and agents I actually use, and every new free guide first.</p>
+<div class="script">from the desk of Eric Beer</div>
+<h2>One email a week. Everything worth knowing.</h2>
+<p class="sub" style="color:#C9C2B3">Every Tuesday: what's new in AI and what it means for your business, what I'm building, and new ways to make more money with it.</p>
 <ul>
-<li>One short email a day, read in 2 minutes</li>
-<li>New guides and agent setups before anyone else</li>
-<li>First to hear when the community opens</li>
+<li>What changed in AI this week, in plain English</li>
+<li>What I'm building, and the guides and agents behind it</li>
+<li>New offers, partner deals and ways to work together, first</li>
 </ul>
 {newsletter_form()}
 </div></div></section>"""
@@ -334,7 +334,7 @@ for g in G:
 <h3>You're in<span data-first-name></span>.</h3>
 <p>Here's your free guide. Bookmark it so you can come back to it.</p>
 <p><a class="btn btn-gold" href="/g/{g['slug']}-{c['key']}/">Open the guide &rarr;</a></p>
-<p style="font-size:14px;color:#C9C2B3;margin:14px 0 0">You're also on my short daily email with what I'm building with AI. Unsubscribe anytime.</p>
+<p style="font-size:14px;color:#C9C2B3;margin:14px 0 0">You're also on my weekly newsletter, From the Desk of Eric Beer. Unsubscribe anytime.</p>
 </div>
 {call_box(g)}
 <figure class="cover" style="margin:28px 0 0"><img src="{g['cover']}" alt="Cover of {e(g['short'])}"></figure>
@@ -444,7 +444,7 @@ workflow = head("Work with Eric | Eric Beer", "Tell us about your business, then
 {CONSENT.replace("Not required to get the guide.", "Not required.")}
 <button class="btn btn-primary" type="submit">Next: book my call</button>
 <div class="msg" role="status" aria-live="polite"></div>
-<p class="note">We'll use this to prepare for your call. You'll also get my short daily email about using AI in your business. Unsubscribe anytime.</p>
+<p class="note">We'll use this to prepare for your call. You'll also get my weekly newsletter about using AI in your business. Unsubscribe anytime.</p>
 </form>
 <div class="book" id="book-free" hidden><h3>Pick a time for your free call</h3><iframe title="Book a free call" data-src="{CAL_FREE}" loading="lazy"></iframe><p class="note"><a href="{CAL_FREE}" target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>
 </div>
@@ -462,7 +462,7 @@ privacy = head("Privacy | Eric Beer", "How Eric Beer handles your information.",
 {nav('')}
 <main><section class="block"><div class="wrap" style="max-width:720px;text-align:left">
 <h2>Privacy</h2>
-<p>When you sign up for a guide, my newsletter or a call, I collect the name, email and phone number you give me, plus which guide you asked for. I use it to send you what you asked for, my daily email, and occasional offers. You can unsubscribe from email at any time with the link in every email, and stop texts by replying STOP.</p>
+<p>When you sign up for a guide, my newsletter or a call, I collect the name, email and phone number you give me, plus which guide you asked for. I use it to send you what you asked for, my weekly newsletter, and offers I think can help you. You can unsubscribe from email at any time with the link in every email, and stop texts by replying STOP.</p>
 <p>I store your information in my CRM (GoHighLevel). I don't sell your information. This site doesn't use advertising trackers; it remembers on your own device that you've signed up, so you don't have to fill the form twice.</p>
 <p>To have your information removed, use the <a href="/contact/">contact form</a>.</p>
 </div></section></main>

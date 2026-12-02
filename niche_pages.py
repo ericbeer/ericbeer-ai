@@ -93,7 +93,7 @@ def build(ctx):
 {CONSENT.replace("Not required to get the guide.", "Not required.")}
 <button class="btn btn-primary" type="submit">Next: pick a time</button>
 <div class="msg" role="status" aria-live="polite"></div>
-<p class="note">We'll use this to prepare for your call and answer your questions. You'll also get my short daily email about using AI in your business. Unsubscribe anytime.</p>
+<p class="note">We'll use this to prepare for your call and answer your questions. You'll also get my weekly newsletter about using AI in your business. Unsubscribe anytime.</p>
 </form>
 <div class="book" id="book-free" hidden><h3>Pick a time for your free call</h3><iframe title="Book a free call" data-src="{CAL_FREE}" loading="lazy"></iframe><p class="note"><a href="{CAL_FREE}" target="_blank" rel="noopener">Open the calendar in a new tab</a></p></div>"""
 
