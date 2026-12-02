@@ -1,5 +1,35 @@
 [
   {
+    "slug": "owned-attention-playbook",
+    "title": "The Owned Attention Playbook: build a UGC media network you own",
+    "short": "The Owned Attention Playbook",
+    "blurb": "Still renting attention one post at a time? Eleven steps to a UGC media network you own: your brands, your accounts, creators as the faces, and AI running the work in between.",
+    "keyword": "NETWORK",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + your social accounts",
+    "cover": "/assets/guides/owned-attention-cover.png",
+    "inside": [
+      "Stop renting attention",
+      "Step 1. Design your niche brands",
+      "Step 2. Set up every account in your name",
+      "Step 3. Recruit creators who fit",
+      "Step 4. Audition on camera",
+      "Step 5. Brief every video",
+      "Step 6. Review against the brief",
+      "Step 7. Publish every day",
+      "Step 8. Turn comments into emails",
+      "Step 9. Run the winners as ads",
+      "Step 10. Swap creators without losing anything",
+      "Step 11. One report every week",
+      "Your first 30 days",
+      "Questions people ask",
+      "Want one for your market?"
+    ],
+    "featured": true
+  },
+  {
     "slug": "ai-dental-front-desk-workflow",
     "title": "The AI Dental Front Desk Workflow: answer every call, book new patients and fill every chair",
     "short": "The AI Dental Front Desk Workflow",

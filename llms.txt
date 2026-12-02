@@ -10,6 +10,7 @@
 - [Law firms](https://ericbeer.ai/ai/attorneys/): Your website does intake at 9 PM, sorts the case, books the consultation and follows up, and only brings an attorney in when it should.
 
 ## Free guides
+- [The Owned Attention Playbook](https://ericbeer.ai/guides/owned-attention-playbook/): Still renting attention one post at a time? Eleven steps to a UGC media network you own: your brands, your accounts, creators as the faces, and AI running the work in between.
 - [The AI Dental Front Desk Workflow](https://ericbeer.ai/guides/ai-dental-front-desk-workflow/): Still missing calls at lunch? The full AI workflow from the reel for dental practices: the first-ring answer, insurance check, booking, same-day cancellation fills, reminders, treatment-plan follow-up, recall, reviews and a nightly report. HIPAA-aware. Every prompt.
 - [The AI Water Damage Workflow](https://ericbeer.ai/guides/ai-water-damage-workflow/): Still missing 2 AM calls? The full AI workflow from the reel for restoration companies: the first-ring answer, photo triage, dispatch, the job file, the adjuster report, daily drying checks, invoicing, reviews and a nightly report. Every prompt.
 - [The AI Listing Workflow](https://ericbeer.ai/guides/ai-listing-workflow/): Still pulling comps and writing listings at night? The full AI workflow from the reel: comps, the price report, photo labels, MLS description, a Fair Housing check, carousel, just listed emails, one approval, showings and reviews. Every prompt.
@@ -49,7 +50,6 @@
 - [The Comment-to-Customer Funnel Map](https://ericbeer.ai/guides/comment-to-customer-funnel/): Turn comments into customers. Map the full path from comment keyword to DM, email, tag and daily email, with Claude writing every message.
 - [The SOP-to-Agent Kit](https://ericbeer.ai/guides/sop-to-agent-kit/): Stop being the bottleneck. Have Claude turn one of your processes into an agent in a Claude Project, test it, and fix it until it does the job your way.
 - [The Business Brain](https://ericbeer.ai/guides/business-brain/): Stop getting generic answers. Let Claude interview you, write one document about your business, and put it in a Project so every chat knows your business.
-- [Build Your Site With Claude](https://ericbeer.ai/guides/build-your-site-with-claude/): Stop paying someone every time your site needs a change. Decide the one job your site has, then have Claude plan, write and build it, connect the form to your CRM and put it live.
 
 ## Work with Eric
 - [Book a free call](https://ericbeer.ai/workflow/): tell us about your business and we'll map where AI fits, then build it with you or for you.
