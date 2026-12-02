@@ -10,6 +10,10 @@
 - [Law firms](https://ericbeer.ai/ai/attorneys/): Your website does intake at 9 PM, sorts the case, books the consultation and follows up, and only brings an attorney in when it should.
 
 ## Free guides
+- [The AI Mortgage Lead Workflow](https://ericbeer.ai/guides/ai-mortgage-lead-workflow/): Sitting on mortgage leads nobody has time to call? The full AI workflow from the reel: the consent check, the AI caller, four qualifying questions, the hand-off, lender matching, delivery and a nightly report. Every prompt.
+- [The Lead Gen Arbitrage Map](https://ericbeer.ai/guides/lead-gen-arbitrage-map/): The full map from the video, using debt consolidation as the example: the brand, the ads, the traffic, verification, the ping tree, the buyer math, and the example numbers behind it.
+- [Own Your Own Affiliate Network](https://ericbeer.ai/guides/own-your-affiliate-network/): Want a business where advertisers pay you for every lead, without building a product? Five steps to your own affiliate network: sign advertisers, set the spread, recruit, check every lead, and pay everyone on time. With the prompts.
+- [Launch Your Own Affiliate Program](https://ericbeer.ai/guides/launch-your-affiliate-program/): Great offer, but still paying for every click yourself? Five steps to your own affiliate program: set it up, invite your people, let partners build, check every sale, and pay automatically. With the prompts.
 - [The Owned Attention Playbook](https://ericbeer.ai/guides/owned-attention-playbook/): Still renting attention one post at a time? Eleven steps to a UGC media network you own: your brands, your accounts, creators as the faces, and AI running the work in between.
 - [The AI Dental Front Desk Workflow](https://ericbeer.ai/guides/ai-dental-front-desk-workflow/): Still missing calls at lunch? The full AI workflow from the reel for dental practices: the first-ring answer, insurance check, booking, same-day cancellation fills, reminders, treatment-plan follow-up, recall, reviews and a nightly report. HIPAA-aware. Every prompt.
 - [The AI Water Damage Workflow](https://ericbeer.ai/guides/ai-water-damage-workflow/): Still missing 2 AM calls? The full AI workflow from the reel for restoration companies: the first-ring answer, photo triage, dispatch, the job file, the adjuster report, daily drying checks, invoicing, reviews and a nightly report. Every prompt.
@@ -46,10 +50,6 @@
 - [The Pain-to-Content Matrix](https://ericbeer.ai/guides/pain-to-content-matrix/): Stop guessing what to post. Have Claude map every stage of your customer's journey, the pain at each one, and a ready-to-film video brief for every pain.
 - [The AI Avatar Playbook](https://ericbeer.ai/guides/ai-avatar-playbook/): Stop filming every video yourself. Build an AI host with one photo and one voice, have Claude write the scripts, check the lips word by word and always label it AI.
 - [Put Your Business Inside Claude](https://ericbeer.ai/guides/put-your-business-inside-claude/): My company Scout Jobs runs inside Claude as a connector. Here's how to connect your own tools in three levels, from one-click connectors to building your own with Claude Code.
-- [The Creator Brief Template](https://ericbeer.ai/guides/creator-brief-template/): Stop writing every script yourself. Have Claude turn one customer problem into a full brief your creators can film straight from, then check it before it goes out.
-- [The Comment-to-Customer Funnel Map](https://ericbeer.ai/guides/comment-to-customer-funnel/): Turn comments into customers. Map the full path from comment keyword to DM, email, tag and daily email, with Claude writing every message.
-- [The SOP-to-Agent Kit](https://ericbeer.ai/guides/sop-to-agent-kit/): Stop being the bottleneck. Have Claude turn one of your processes into an agent in a Claude Project, test it, and fix it until it does the job your way.
-- [The Business Brain](https://ericbeer.ai/guides/business-brain/): Stop getting generic answers. Let Claude interview you, write one document about your business, and put it in a Project so every chat knows your business.
 
 ## Work with Eric
 - [Book a free call](https://ericbeer.ai/workflow/): tell us about your business and we'll map where AI fits, then build it with you or for you.

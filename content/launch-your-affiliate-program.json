@@ -1,0 +1,48 @@
+{
+ "key": "07fbe1c85d",
+ "intro": "<p><b>How to launch your own affiliate program, with AI agents running it: five steps, the prompts, and a 30-day plan.</b></p>",
+ "free": [
+  {
+   "title": "The setup",
+   "body": "<p>You are the advertiser. Instead of renting every click, you launch your own affiliate program. Your people can promote the offer themselves, or bring in and support partners of their own. You pay when a sale happens.</p><div class=\"table-wrap\"><table><tr><th>Per sale (example)</th><th>Amount</th></tr><tr><td>You pay in total</td><td>$30</td></tr><tr><td>To the affiliate who made the sale</td><td>$20</td></tr><tr><td>To the partner who supports them</td><td>$10</td></tr></table></div>"
+  },
+  {
+   "title": "Step 1. Launch the program",
+   "body": "<p>Decide the offer, the payout, the rules and the payment date. Then set up tracking, connect your CRM, and give partners a portal with their links and materials.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>My offer: <span class=\"fill\">[OFFER]</span>, price <span class=\"fill\">[PRICE]</span>, gross margin <span class=\"fill\">[PERCENT]</span>, refund rate <span class=\"fill\">[PERCENT]</span>.<br>Suggest two commission plans that keep at least <span class=\"fill\">[AMOUNT]</span> per sale for me after refunds. Show the math.</div><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write plain-English rules for my affiliate program: payouts, when a sale counts, refunds, allowed and banned promotion (including bidding on my brand name), and required disclosures.</div>"
+  },
+  {
+   "title": "Step 2. Invite your people",
+   "body": "<p>Start with the people who already like you: customers, then partners, creators and agencies.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write an email inviting happy customers of <span class=\"fill\">[BUSINESS]</span> to join our affiliate program.<br>Say what they earn per sale, how they get paid, and that they must disclose it. No income claims. Under 120 words.<br>Then write a version for agencies and a version for creators.</div><p><b>Fix branch:</b> joined but never shared a link? One friendly nudge with a ready-made post.</p>"
+  },
+  {
+   "title": "Step 3. Help partners build",
+   "body": "<p>Give every partner one page of training: who the offer is for, what to say, what not to say. A partner who brings in and supports others can earn on the sales those people make. Pay on real sales only, never for recruiting.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>From this page: <span class=\"fill\">[SALES PAGE]</span><br>Make a partner kit: 5 short posts, 2 emails, 3 video hooks, and a list of claims partners must not make.</div>"
+  },
+  {
+   "title": "Step 4. Check every sale",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Check these sales: <span class=\"fill\">[SALES]</span><br>Flag: self-purchases, duplicates, refunds, coupon abuse, and any partner whose traffic changed suddenly. Return approve, hold or reject with a reason.</div><p>Then look at which partners and channels bring customers who stay, not just clicks.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Here are sales, refunds and repeat purchases by partner: <span class=\"fill\">[DATA]</span><br>Which 3 partners should we invest in, which channel should we cut, and what should I ask each of them this week?</div>"
+  },
+  {
+   "title": "Step 5. Pay automatically",
+   "body": "<p>Pay on the same date every time, after the refund window. A partner who gets paid on time sells again.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Approved sales this period: <span class=\"fill\">[DATA]</span>. Payout rules: <span class=\"fill\">[RULES]</span>.<br>List what each partner is owed, and write a two-line payment note to each with one specific thank-you.</div>"
+  },
+  {
+   "title": "Your first 30 days",
+   "body": "<ul><li><b>Week 1:</b> set the payout, rules and tracking</li><li><b>Week 2:</b> invite 20 customers and 5 partners</li><li><b>Week 3:</b> send the partner kit and check the first sales</li><li><b>Week 4:</b> pay everyone, keep what works, invite the next group</li></ul>"
+  },
+  {
+   "title": "Keep it clean",
+   "body": "<ul><li>Every partner discloses that they earn a commission (FTC rules)</li><li>No income claims and no product claims you cannot back up</li><li>Pay only on real sales to real customers</li><li>Have a lawyer review your terms, especially payouts on more than one level</li></ul>"
+  },
+  {
+   "title": "Want us to build yours?",
+   "body": "<p>Do it yourself with this guide, or let us help.</p><div class=\"prompt\"><span class=\"tag\">Book a free call</span>Fill out the quick form and pick a time. We'll talk through your offer, your payouts and your first partners. <a href=\"/workflow/?kw=partners\">Book your free call &rarr;</a></div><p>Every number here is an example, not a result or a promise. This guide is not legal advice.</p>"
+  }
+ ],
+ "locked": [
+  "Program terms and partner rules templates",
+  "The partner invite and training sequence",
+  "Swipe copy, image and video templates for partners",
+  "Live calls: we plan your program with you"
+ ]
+}

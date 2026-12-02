@@ -1,0 +1,56 @@
+{
+ "key": "59a238c7e8",
+ "intro": "<p><b>How AI calls every mortgage lead, qualifies them, and sends the good ones to your lenders, and only brings you in when it needs you. Every step, every prompt.</b></p>",
+ "free": [
+  {
+   "title": "What you need",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Piece</th><th>Use</th><th>Options</th></tr><tr><td>A workflow tool</td><td>Runs the agents and passes data between them</td><td>n8n, Make, Zapier</td></tr><tr><td>An AI voice agent</td><td>Makes the calls, asks the questions</td><td>Retell, Vapi, Bland, or GoHighLevel Voice AI</td></tr><tr><td>An AI model</td><td>Qualifying, summaries, matching</td><td>Claude or ChatGPT, through the workflow tool</td></tr><tr><td>CRM + texting</td><td>Records, consent, texts, transfers</td><td>GoHighLevel, or your own CRM</td></tr><tr><td>Your form + lender API</td><td>Where leads finish and where they go</td><td>Your mortgage form, your lenders' posting specs</td></tr></table></div><p>Fill in this block once. Every prompt below uses it.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>COMPANY: <span class=\"fill\">[YOUR COMPANY]</span><br>OFFER: <span class=\"fill\">[REFINANCE / PURCHASE / CASH-OUT]</span><br>FORM LINK: <span class=\"fill\">[YOUR FORM URL]</span><br>CALL HOURS: 8 AM to 9 PM in the consumer's local time (check your state rules)<br>QUALIFY RULES: <span class=\"fill\">[MINIMUM LOAN AMOUNT, LTV, CREDIT RANGE, TIMELINE]</span></div>"
+  },
+  {
+   "title": "Step 1. The data",
+   "body": "<p>Load full-form records: name, phone, loan amount, home value, credit range, the consent text they agreed to, and when and where they agreed.</p>"
+  },
+  {
+   "title": "Step 2. The consent check (before every call)",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>For this record: <span class=\"fill\">[RECORD]</span><br>Return JSON: {\"call\": true|false, \"reason\": \"...\"}<br>call is false if: no consent on file, consent does not cover AI or prerecorded calls from <span class=\"fill\">[COMPANY]</span>, the number is on the Do Not Call list or our internal opt-out list, or it is outside CALL HOURS in their time zone.</div><p><b>Fix branch:</b> call: false never dials. It logs the reason for your report.</p><p>AI voice calls count as artificial-voice calls under the TCPA, so you need prior express written consent that covers them. Have a lawyer review your consent language, scrubbing and state rules before you launch.</p>"
+  },
+  {
+   "title": "Step 3. The AI caller",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>You are an AI assistant calling for <span class=\"fill\">[COMPANY]</span>. Say that you are an AI assistant in your first sentence.<br>You are calling about the mortgage request <span class=\"fill\">[FIRST NAME]</span> made on <span class=\"fill\">[DATE]</span>. Ask if they are still looking to <span class=\"fill\">[OFFER]</span>.<br>If they ask to stop, say you will remove them, end the call, and return {\"opt_out\": true}.<br>Never quote rates or give loan advice. A licensed loan officer does that.</div><p><b>Fix branch:</b> no answer leaves a short voicemail and tries again the next day, up to 3 tries.</p>"
+  },
+  {
+   "title": "Step 4. The qualify agent",
+   "body": "<p>Ask four questions: How much is the loan? What's the home worth? What's your credit range? How soon do you want to move?</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>From this call transcript: <span class=\"fill\">[TRANSCRIPT]</span><br>Compare the answers to QUALIFY RULES.<br>Return JSON: {\"loan\": 0, \"value\": 0, \"credit\": \"...\", \"timeline\": \"...\", \"result\": \"qualified\" | \"not_fit\" | \"review\", \"why\": \"...\"}</div><p><b>Fix branch:</b> not_fit gets a thank-you and comes off the list. review goes to a person on your team.</p>"
+  },
+  {
+   "title": "Step 5. The hand-off",
+   "body": "<p>Ask: \"Want to finish now with a loan specialist, or should I text you the link?\"</p><ul><li><b>Now:</b> warm transfer to a rep, with a one-line summary whispered to the rep first.</li><li><b>Later:</b> text the FORM LINK, prefilled with what they already told you.</li></ul>"
+  },
+  {
+   "title": "Step 6. The form",
+   "body": "<p><b>Fix branch:</b> stopped halfway? One reminder text with their answers saved: \"You're two steps from your offers. Pick up where you left off: [LINK]\"</p>"
+  },
+  {
+   "title": "Step 7. Match lenders",
+   "body": "<div class=\"prompt\"><span class=\"tag\">Prompt</span>Lender buying rules: <span class=\"fill\">[RULES: state, loan type, credit, loan amount, caps]</span><br>Lead: <span class=\"fill\">[LEAD]</span><br>Return the lenders whose rules this lead meets, in order of payout, as JSON.</div>"
+  },
+  {
+   "title": "Step 8. Deliver by API",
+   "body": "<p>Post the lead to the first matching lender's API. <b>Fix branch:</b> rejected? Post to the next matching lender.</p>"
+  },
+  {
+   "title": "Step 9. The nightly report",
+   "body": "<p>One message every night: calls made, people reached, qualified, forms completed, leads accepted by lenders, and the cost of every accepted lead. That's how you decide when to scale.</p>"
+  },
+  {
+   "title": "Want help setting this up?",
+   "body": "<p>Do it yourself with this guide, or let us help.</p><div class=\"prompt\"><span class=\"tag\">Book a free call</span>Fill out the quick form and pick a time. <a href=\"/workflow/?kw=mortgage\">Book your free call &rarr;</a></div><p>Every number here is an example, not a result or a promise. This guide is not legal advice.</p>"
+  }
+ ],
+ "locked": [
+  "The exact n8n and Make builds for every agent in this workflow",
+  "Prompts tuned to your lenders and buying rules",
+  "How to connect your dialer, CRM and lender APIs",
+  "Live calls: we build your first workflow together"
+ ]
+}

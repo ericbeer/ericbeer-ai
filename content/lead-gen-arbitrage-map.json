@@ -1,0 +1,64 @@
+{
+ "key": "e2f5d1fb9f",
+ "intro": "<p><b>How lead gen arbitrage works, step by step, with debt consolidation as the example: nine steps, the price math, and what to line up before you launch.</b></p>",
+ "free": [
+  {
+   "title": "The model",
+   "body": "<p>You own a brand in a vertical, buy traffic to your own hosted form, and sell each lead (or call) to the buyer who pays the most and covers that state. You keep the difference between what a lead costs you and what the buyer pays.</p>"
+  },
+  {
+   "title": "Step 1. Build the brand",
+   "body": "<p>Your own brand in the vertical, a hosted form, and clear consent language saying you work with lenders and partners to find the right solution. Every lead's consent is logged.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write landing page copy for <span class=\"fill\">[BRAND]</span>, which helps people see their options for <span class=\"fill\">[PROBLEM, e.g. credit card debt]</span>.<br>Plain language, sixth-grade reading level. Say clearly that we work with partner companies and may be paid when they connect.<br>Do not promise results, savings or approval. Keep it to \"see your options.\"<br>End with a 5-question form: <span class=\"fill\">[QUESTIONS YOUR BUYERS NEED]</span>.</div>"
+  },
+  {
+   "title": "Step 2. Make the ads",
+   "body": "<p>UGC creators make the ads, cut for Meta, YouTube and TikTok, with new ads every week. Stories have to be real, or clearly shown as a dramatization.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write 10 short UGC hooks for <span class=\"fill\">[BRAND]</span> about <span class=\"fill\">[PROBLEM]</span>.<br>Each under 12 words, spoken like a real person. No promised results, no dollar savings, no \"erase your debt.\"<br>For each, add a 20-second script that ends with \"see your options.\"</div>"
+  },
+  {
+   "title": "Step 3. Buy the traffic",
+   "body": "<p>Meta, YouTube and TikTok ads drive traffic to your form. Use the right ad category (Meta has one for financial products and services) and track every click to a lead.</p>"
+  },
+  {
+   "title": "Step 4. Verify and deliver",
+   "body": "<p>Three ways to sell:</p><ul><li><b>Web lead:</b> post it straight to the buyer.</li><li><b>Verified lead:</b> the AI calls to verify, then posts it.</li><li><b>Live transfer:</b> the AI warm transfers to the buyer's setter. Pay-per-call buyers pay once the caller stays on past the buffer (60 to 120 seconds).</li></ul><div class=\"prompt\"><span class=\"tag\">Prompt</span>Check this lead: <span class=\"fill\">[LEAD]</span><br>Return JSON: {\"valid\": true|false, \"reason\": \"...\"}<br>valid is false if: the phone or email is fake or a duplicate, the answers conflict, there is no logged consent, or the state is not covered by any buyer.</div>"
+  },
+  {
+   "title": "Step 5. The ping tree",
+   "body": "<p>Ping every buyer: direct companies plus national aggregators. Each bids by state and debt amount. The lead goes to the highest bidder <b>that covers the state</b>. In this example it is exclusive: one buyer per lead.</p>"
+  },
+  {
+   "title": "Step 6. Paid by debt amount",
+   "body": "<div class=\"table-wrap\"><table><tr><th>Debt amount</th><th>Buyer pays (example)</th><th>Close rate the buyer needs at a $400 CPA goal</th></tr><tr><td>Under $10K</td><td>$5</td><td>1.25%</td></tr><tr><td>$10K to $20K</td><td>$15</td><td>3.75%</td></tr><tr><td>$20K to $40K</td><td>$25</td><td>6.25%</td></tr><tr><td>$40K+</td><td>$40</td><td>10%</td></tr></table></div><p><b>Needed close rate = price per lead ÷ the buyer's CPA goal.</b></p>"
+  },
+  {
+   "title": "Step 7. Buyer math",
+   "body": "<p>The buyer works the lead, and their CPA goal sets the close rate they need. Better quality means a higher price; worse means lower. Ask for their feedback every week and adjust together.</p>"
+  },
+  {
+   "title": "Step 8. Monetize every lead",
+   "body": "<p>With the right consent, leads that also fit another offer can go to credit repair or a personal loan. Set rules so you never compete with your main buyers.</p>"
+  },
+  {
+   "title": "Step 9. Scale",
+   "body": "<p>Every night: spend, leads sold, revenue and profit by source and buyer. When the numbers hold, raise the budget.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Here is today's data: <span class=\"fill\">[SPEND, LEADS, ACCEPTED LEADS, REVENUE BY SOURCE AND BUYER]</span><br>Tell me: cost per accepted lead, average price, profit, and the one source or buyer to change tomorrow. Keep it under 120 words.</div>"
+  },
+  {
+   "title": "The example numbers (not results)",
+   "body": "<div class=\"table-wrap\"><table><tr><th></th><th>Per day</th></tr><tr><td>Ad spend (5,000 clicks at $0.25)</td><td>$1,250</td></tr><tr><td>Leads at a 4% form fill rate</td><td>200</td></tr><tr><td>Cost per lead</td><td>$6.25</td></tr><tr><td>Accepted by buyers (75%)</td><td>150</td></tr><tr><td>Average price per accepted lead</td><td>$19.75</td></tr><tr><td>Revenue</td><td>$2,962.50</td></tr><tr><td>Left before other costs</td><td>$1,712.50</td></tr></table></div><p>What moves it most: form fill rate, buyer acceptance rate, and the debt mix. Your cost per <b>accepted</b> lead ($8.33 here) has to stay under the average price. Not included: AI calling, creators, tools, and returns or chargebacks from buyers. Your numbers will be different.</p>"
+  },
+  {
+   "title": "Before you launch",
+   "body": "<ul><li>Brand, domain and hosted form</li><li>Consent language reviewed by a lawyer, naming (or linking to) the buyers and covering AI calls and texts, logged per lead</li><li>Creators and scripts for each platform</li><li>Ad accounts in the right category</li><li>AI voice caller and call tracking</li><li>A lead distribution platform with caps and state coverage</li><li>Buyers with agreed prices, return rules and pay terms</li><li>Nightly reporting</li></ul><p>AI voice calls count as artificial-voice calls under the TCPA, so every lead needs prior express written consent that covers them. Debt relief buyers are covered by the FTC Telemarketing Sales Rule; confirm each one is compliant before sending traffic.</p>"
+  },
+  {
+   "title": "Want help mapping your vertical?",
+   "body": "<p>Do it yourself with this guide, or let us help.</p><div class=\"prompt\"><span class=\"tag\">Book a free call</span>Fill out the quick form and pick a time. <a href=\"/workflow/?kw=arbitrage\">Book your free call &rarr;</a></div><p>Every number here is an example, not a result or a promise. This guide is not legal advice.</p>"
+  }
+ ],
+ "locked": [
+  "The consent, form and landing page checklist",
+  "Ping tree rules and buyer scorecard templates",
+  "The nightly profit report build",
+  "Live calls: we map your first vertical with you"
+ ]
+}

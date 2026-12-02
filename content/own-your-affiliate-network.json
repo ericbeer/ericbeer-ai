@@ -1,0 +1,48 @@
+{
+ "key": "5bdffe6b24",
+ "intro": "<p><b>How to run your own affiliate network, with AI agents doing the busywork: five steps, the prompts, and a 30-day plan.</b></p>",
+ "free": [
+  {
+   "title": "The model",
+   "body": "<p>Advertisers in debt relief, insurance, home services and finance pay for leads. So do experts filling webinars and challenges. You sit in the middle as the network: advertisers pay you, you pay the partners who send the leads, and the difference is yours.</p><div class=\"table-wrap\"><table><tr><th>Who</th><th>Example per lead</th></tr><tr><td>The advertiser pays you</td><td>$15</td></tr><tr><td>You pay your partner</td><td>$10</td></tr><tr><td>Your spread</td><td>$5</td></tr></table></div>"
+  },
+  {
+   "title": "Step 1. Sign advertisers",
+   "body": "<p>Start with one vertical you understand and one offer. Before anything goes live you need: the payout, what counts as a valid lead, daily caps, allowed traffic, return rules, and when you get paid.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>I run an affiliate network in <span class=\"fill\">[VERTICAL]</span>. Write a short, plain outreach message to <span class=\"fill\">[ADVERTISER]</span>.<br>Ask what they pay per lead today, what a good lead looks like, and whether they would test <span class=\"fill\">[NUMBER]</span> leads from vetted partners.<br>No hype, no promises on volume. Under 90 words.</div><div class=\"prompt\"><span class=\"tag\">Prompt</span>Turn these notes into an offer sheet for partners: <span class=\"fill\">[NOTES]</span><br>Include: payout, valid lead rules, caps, allowed and banned traffic, required disclosures, and payment terms. Flag anything missing.</div>"
+  },
+  {
+   "title": "Step 2. Set the spread",
+   "body": "<p>The spread has to cover bad leads, tools, and the gap between paying partners and getting paid. Agree payment terms with the advertiser before you promise terms to partners.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Advertiser payout: <span class=\"fill\">[AMOUNT]</span>. Expected rejected leads: <span class=\"fill\">[PERCENT]</span>. Tools per month: <span class=\"fill\">[AMOUNT]</span>. Advertiser pays in <span class=\"fill\">[DAYS]</span>.<br>Work out a partner payout that leaves me at least <span class=\"fill\">[AMOUNT]</span> per accepted lead, and show how much cash I need to float the first 30 days.</div>"
+  },
+  {
+   "title": "Step 3. Recruit partners",
+   "body": "<p>Look for people who already have the audience: media buyers, email list owners, content creators. Every partner gets a link, a portal, the offer sheet and the rules. Partners can also bring partners of their own; pay for real leads, never for signing people up.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Write a recruiting message to <span class=\"fill\">[TYPE OF PARTNER]</span> about <span class=\"fill\">[OFFER]</span>.<br>Say what it pays per valid lead, how often we pay, and the traffic rules. No income claims.<br>Then write two friendly follow-ups.</div>"
+  },
+  {
+   "title": "Step 4. Check every lead",
+   "body": "<p>Advertisers keep paying for clean leads. Check consent, duplicates and fraud before anything is delivered.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Check this lead: <span class=\"fill\">[LEAD]</span>, from partner <span class=\"fill\">[PARTNER]</span>, source <span class=\"fill\">[SOURCE]</span><br>Return JSON: {\"status\": \"accept\" | \"reject\" | \"review\", \"reason\": \"...\"}<br>Reject if there is no consent on file, it is a duplicate, or the details are fake. Review if one partner's leads suddenly look alike.</div><p><b>Fix branch:</b> too many rejects from one partner? Pause their link and send them the reasons.</p>"
+  },
+  {
+   "title": "Step 5. Collect and pay",
+   "body": "<p>Match every conversion to a partner, invoice the advertiser, and pay partners on the same day every time.</p><div class=\"prompt\"><span class=\"tag\">Prompt</span>Here are this week's accepted leads by advertiser and partner: <span class=\"fill\">[DATA]</span><br>Make three lists: what each advertiser owes us, what we owe each partner, and our spread. Flag anything that does not match.</div>"
+  },
+  {
+   "title": "Your first 30 days",
+   "body": "<ul><li><b>Week 1:</b> pick a vertical, talk to ten advertisers, sign one test offer</li><li><b>Week 2:</b> set up tracking, the offer sheet and the lead checks</li><li><b>Week 3:</b> recruit five partners and send the first leads</li><li><b>Week 4:</b> review quality with the advertiser, pay partners, then decide whether to add an offer</li></ul>"
+  },
+  {
+   "title": "Keep it clean",
+   "body": "<ul><li>Partners disclose that they are paid (FTC rules)</li><li>Every lead has consent that covers how it will be contacted</li><li>No income promises, to partners or to consumers</li><li>Have a lawyer review your agreements, and check the rules for your vertical and for multi-level payouts</li></ul>"
+  },
+  {
+   "title": "Want help building yours?",
+   "body": "<p>Do it yourself with this guide, or let us help.</p><div class=\"prompt\"><span class=\"tag\">Book a free call</span>Fill out the quick form and pick a time. We'll talk through your vertical, your first offer and how the platform works. <a href=\"/workflow/?kw=operator\">Book your free call &rarr;</a></div><p>Every number here is an example, not a result or a promise. This guide is not legal advice.</p>"
+  }
+ ],
+ "locked": [
+  "Advertiser and partner agreement checklists",
+  "The recruiting message library",
+  "Partner onboarding and training templates",
+  "Live calls: we plan your network with you"
+ ]
+}

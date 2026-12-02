@@ -1,5 +1,107 @@
 [
   {
+    "slug": "ai-mortgage-lead-workflow",
+    "title": "The AI Mortgage Lead Workflow: call every lead, qualify them and send the good ones to your lenders",
+    "short": "The AI Mortgage Lead Workflow",
+    "blurb": "Sitting on mortgage leads nobody has time to call? The full AI workflow from the reel: the consent check, the AI caller, four qualifying questions, the hand-off, lender matching, delivery and a nightly report. Every prompt.",
+    "keyword": "MORTGAGE",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + an AI voice agent",
+    "cover": "/assets/guides/mortgage-lead-cover.png",
+    "inside": [
+      "What you need",
+      "Step 1. The data",
+      "Step 2. The consent check (before every call)",
+      "Step 3. The AI caller",
+      "Step 4. The qualify agent",
+      "Step 5. The hand-off",
+      "Step 6. The form",
+      "Step 7. Match lenders",
+      "Step 8. Deliver by API",
+      "Step 9. The nightly report",
+      "Want help setting this up?"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "lead-gen-arbitrage-map",
+    "title": "The Lead Gen Arbitrage Map: buy the click, sell the lead, keep the spread",
+    "short": "The Lead Gen Arbitrage Map",
+    "blurb": "The full map from the video, using debt consolidation as the example: the brand, the ads, the traffic, verification, the ping tree, the buyer math, and the example numbers behind it.",
+    "keyword": "ARBITRAGE",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + a lead distribution platform",
+    "cover": "/assets/guides/lead-gen-arbitrage-cover.png",
+    "inside": [
+      "The model",
+      "Step 1. Build the brand",
+      "Step 2. Make the ads",
+      "Step 3. Buy the traffic",
+      "Step 4. Verify and deliver",
+      "Step 5. The ping tree",
+      "Step 6. Paid by debt amount",
+      "Step 7. Buyer math",
+      "Step 8. Monetize every lead",
+      "Step 9. Scale",
+      "The example numbers (not results)",
+      "Before you launch",
+      "Want help mapping your vertical?"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "own-your-affiliate-network",
+    "title": "Own Your Own Affiliate Network: sign advertisers, recruit partners, keep the spread",
+    "short": "Own Your Own Affiliate Network",
+    "blurb": "Want a business where advertisers pay you for every lead, without building a product? Five steps to your own affiliate network: sign advertisers, set the spread, recruit, check every lead, and pay everyone on time. With the prompts.",
+    "keyword": "OPERATOR",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + affiliate tracking",
+    "cover": "/assets/guides/own-affiliate-network-cover.png",
+    "inside": [
+      "The model",
+      "Step 1. Sign advertisers",
+      "Step 2. Set the spread",
+      "Step 3. Recruit partners",
+      "Step 4. Check every lead",
+      "Step 5. Collect and pay",
+      "Your first 30 days",
+      "Keep it clean",
+      "Want help building yours?"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "launch-your-affiliate-program",
+    "title": "Launch Your Own Affiliate Program: let your customers, partners and fans sell it for you",
+    "short": "Launch Your Own Affiliate Program",
+    "blurb": "Great offer, but still paying for every click yourself? Five steps to your own affiliate program: set it up, invite your people, let partners build, check every sale, and pay automatically. With the prompts.",
+    "keyword": "PARTNERS",
+    "topics": [
+      "agents"
+    ],
+    "tool": "Claude / ChatGPT + affiliate tracking",
+    "cover": "/assets/guides/launch-affiliate-program-cover.png",
+    "inside": [
+      "The setup",
+      "Step 1. Launch the program",
+      "Step 2. Invite your people",
+      "Step 3. Help partners build",
+      "Step 4. Check every sale",
+      "Step 5. Pay automatically",
+      "Your first 30 days",
+      "Keep it clean",
+      "Want us to build yours?"
+    ],
+    "featured": false
+  },
+  {
     "slug": "owned-attention-playbook",
     "title": "The Owned Attention Playbook: build a UGC media network you own",
     "short": "The Owned Attention Playbook",
