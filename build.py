@@ -404,7 +404,7 @@ contact = head("Contact | Eric Beer", "Partnerships, speaking and collaborations
 write("/contact/", contact)
 
 # ---------- custom AI workflow request ----------
-CAL_FREE = "https://links.performancemarketer.io/widget/booking/wuVY5RoISAoElIU8getB"
+CAL_FREE = "https://links.performancemarketer.io/widget/booking/Hat7LhUidtWMZePvyHGX"
 WF_FIELDS = """<input type="hidden" name="type" value="workflow">
 <input type="hidden" name="plan" value="free-call">
 <fieldset class="plan"><legend>What do you want help with?</legend>
@@ -424,14 +424,43 @@ WF_FIELDS = """<input type="hidden" name="type" value="workflow">
 <div><label for="w-when">When do you want to start?</label><select id="w-when" name="timeline" required><option value="">Pick one</option><option>Right away</option><option>In the next 30 days</option><option>In 1-3 months</option><option>Just exploring</option></select></div>
 <div><label for="w-leads">How do customers reach you today?</label><input id="w-leads" type="text" name="lead_sources" placeholder="Calls, website form, DMs, referrals..."></div>
 <div><label for="w-notes">Anything you want to add</label><textarea id="w-notes" name="message" rows="5" placeholder="What you're doing now, the tasks that eat your time, what you'd love AI to handle"></textarea></div>"""
+# Each workflow video on the sign-up page: ?kw=<keyword> shows that one; no keyword shows the picker.
+# (keyword, label, video file in /assets/ai/, headline, line under it, guide slug, service)
+WF_VIDEOS = [
+ ("chair", "Dental practices", "dental", "Every call answered. Every chair filled.", "AI answers every call, books new patients and fills cancellations from your waitlist.", "ai-dental-front-desk-workflow", "ai-workflow"),
+ ("flood", "Restoration companies", "restoration", "The job goes to whoever answers first", "AI answers the 2 AM call and gets your crew moving.", "ai-water-damage-workflow", "ai-workflow"),
+ ("plumber", "Plumbers", "plumbing", "Every missed call is a job for the next plumber", "AI picks up, books the job and only wakes you up for the real emergencies.", "plumbing-emergency-playbook", "ai-workflow"),
+ ("listing", "Real estate agents", "real-estate", "Turn \"What's my home worth?\" into listings", "AI answers every home-value lead and follows up until they're ready to talk.", "ai-listing-workflow", "ai-workflow"),
+ ("booked", "Law firms: your website", "attorneys", "The client signs with the firm that answers first", "A website with AI that answers injury clients and books them with your firm.", "website-books-injury-clients", "ai-workflow"),
+ ("retainer", "Law firms: intake", "retainer", "From first text to signed retainer", "AI handles the intake, step by step, and brings your team in when it needs them.", "first-text-to-signed-retainer", "ai-workflow"),
+ ("build", "The front desk that thinks", "build", "A front desk that thinks", "See how an AI front desk gets built for a business like yours.", "front-desk-that-thinks", "ai-workflow"),
+ ("network", "Your own creator network", "network", "Own your attention instead of renting it", "See how a creator network gets your business in front of new customers.", "owned-attention-playbook", "not-sure"),
+ ("partners", "Your own affiliate program", "partners", "Let your people sell it for you", "Your customers, partners and fans promote your offer, and AI agents run the program.", "", "affiliate-network"),
+ ("operator", "Your own affiliate network", "operator", "Own the network", "Build your own affiliate network with AI. No product to build.", "", "affiliate-network"),
+]
+import json as _json
+WF_JSON = _json.dumps({k: dict(label=l, v=v, h=h, p=p, g=g, s=s) for k, l, v, h, p, g, s in WF_VIDEOS}, ensure_ascii=False).replace("<", "\\u003c")
+WF_PICK = "".join(f'<a href="/workflow/?kw={k}"><img src="/assets/ai/{v}.jpg" alt="" loading="lazy"><span>{e(l)} &rarr;</span></a>' for k, l, v, h, p, g, s in WF_VIDEOS)
+WF_SCRIPT = """<script>(function(){var W=__D__,q=new URLSearchParams(location.search),k=(q.get("kw")||"").toLowerCase();if(!k&&q.get("want")==="affiliate-network")k="partners";var w=W[k],box=document.getElementById("wf-show"),pick=document.getElementById("wf-pick");if(!w)return;
+document.getElementById("wf-h").textContent=w.h;document.getElementById("wf-p").textContent=w.p;document.getElementById("wf-tag").textContent=w.label;
+var v=document.getElementById("wf-v");v.poster="/assets/ai/"+w.v+".jpg";v.src="/assets/ai/"+w.v+".mp4";
+var g=document.getElementById("wf-g");if(w.g){g.href="/guides/"+w.g+"/";g.hidden=false}
+var r=document.querySelector('input[name="service"][value="'+w.s+'"]');if(r&&!q.get("want"))r.checked=true;
+box.hidden=false;document.getElementById("wf-top").hidden=true;pick.parentNode.appendChild(pick);document.getElementById("wf-pick-h").textContent="See the other workflows";
+})();</script>""".replace("__D__", WF_JSON)
+WF_CSS = """<style>.wf-show{display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:center;text-align:left;margin-bottom:40px}.wf-show[hidden]{display:none}.wf-show h1{font-family:"Lora",serif;color:var(--ink);font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:8px 0 14px}.wf-show .lede{font-size:18px;line-height:1.55;margin:0 0 22px;max-width:46ch}.wf-cta{display:flex;gap:12px;flex-wrap:wrap}.wf-vid{background:var(--navy);padding:10px;border-radius:28px;box-shadow:0 24px 60px rgba(15,27,45,.28)}.wf-vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:#000}.wf-pick{margin:34px 0}.wf-pick h3{font-family:"Lora",serif;color:var(--ink);font-size:24px;margin:0 0 16px}.wf-pick .g{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.wf-pick a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;text-align:left}.wf-pick img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}.wf-pick span{display:block;padding:10px 12px;font-weight:600;color:var(--ink);font-size:15px;line-height:1.3}@media(max-width:860px){.wf-show{grid-template-columns:minmax(0,1fr);gap:24px}.wf-vid{max-width:330px;width:100%;justify-self:center;box-sizing:border-box}.wf-pick .g{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>"""
 workflow = head("Work with Eric | Eric Beer", "Tell us about your business, then book a free call: an AI workflow or your own affiliate network, built for you.", "/workflow/") + f"""
 <body data-keyword="">
 {nav('')}
 <main><section class="block contact workflow"><div class="wrap">
-<div class="script">for business owners</div>
+<div class="wf-show" id="wf-show" hidden><div><div class="script" id="wf-tag"></div><h1 id="wf-h"></h1><p class="lede" id="wf-p"></p>
+<div class="wf-cta"><a class="btn btn-primary" href="#book">Book a free call &rarr;</a><a class="btn btn-ghost" id="wf-g" href="/guides/" hidden>Get the free guide</a></div></div>
+<div class="wf-vid"><video id="wf-v" controls playsinline preload="none"></video></div></div>
+<div id="wf-top"><div class="script">for business owners</div>
 <h2>Work with us</h2>
-<p class="sub">Tell us about your business, then book a free call. We'll build your AI workflow, or set up and run your own affiliate network.</p>
-<div class="grid">
+<p class="sub">Tell us about your business, then book a free call. We'll build your AI workflow, or set up and run your own affiliate network.</p></div>
+<div class="wf-pick" id="wf-pick"><h3 id="wf-pick-h">Watch a workflow</h3><div class="g">{WF_PICK}</div></div>
+<div class="grid" id="book">
 <div class="panel">
 <h3>Ways to start</h3>
 <ul class="ways"><li><b>Do it yourself:</b> grab a <a href="/guides/">free step-by-step guide</a>.</li><li><b>Join the community:</b> <a href="/#work-with-eric">learn it with us</a>.</li><li><b>Done for you:</b> fill out this form and book a free call.</li></ul>
@@ -451,6 +480,7 @@ workflow = head("Work with Eric | Eric Beer", "Tell us about your business, then
 </div>
 </div></section></main>
 {FOOT}
+{WF_CSS}{WF_SCRIPT}
 <style>.workflow textarea{{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink);resize:vertical;box-sizing:border-box}}.workflow .two{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}.workflow .steps,.workflow .ways{{text-align:left;padding-left:20px;line-height:1.6}}.workflow .steps li,.workflow .ways li{{margin-bottom:8px}}.workflow .plan{{border:0;padding:0;margin:0 0 6px}}.workflow .plan legend{{font-weight:600;margin-bottom:8px}}.workflow .opt{{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;cursor:pointer;line-height:1.45}}.workflow .opt input{{margin-top:4px}}.workflow select{{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}}.workflow .book iframe{{width:100%;height:900px;border:0;border-radius:12px;background:#fff}}@media(max-width:600px){{.workflow .two{{grid-template-columns:1fr}}}}</style>
 </body></html>"""
 write("/workflow/", workflow)
