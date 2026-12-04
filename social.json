@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "AI that handles every plumbing emergency",
+      "cover": "/assets/videos/yt-qNOMHQkL4n0.jpg",
+      "published": "2026-12-04",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/qNOMHQkL4n0"
+      }
+    },
+    {
       "title": "The AI that answers the 2 AM call",
       "cover": "/assets/videos/yt-2PvwJlouxXE.jpg",
       "published": "2026-12-03",
