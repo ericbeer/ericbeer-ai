@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "The AI that answers the 2 AM call",
+      "cover": "/assets/videos/yt-2PvwJlouxXE.jpg",
+      "published": "2026-12-03",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/2PvwJlouxXE"
+      }
+    },
+    {
       "title": "AI Agent or Workflow? Where AI Actually Goes in Your Business",
       "cover": "/assets/videos/yt-nC9I4w7drpE.jpg",
       "published": "2026-12-01",
