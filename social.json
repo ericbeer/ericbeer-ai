@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "The AI workflow that wins listings",
+      "cover": "/assets/videos/yt--mpCUMgv1Us.jpg",
+      "published": "2026-12-05",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/-mpCUMgv1Us"
+      }
+    },
+    {
       "title": "AI that handles every plumbing emergency",
       "cover": "/assets/videos/yt-qNOMHQkL4n0.jpg",
       "published": "2026-12-04",
