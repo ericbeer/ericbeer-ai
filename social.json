@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "One law firm, three clients, one AI workflow",
+      "cover": "/assets/videos/yt-rLpRcJx7f8k.jpg",
+      "published": "2026-12-08",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/rLpRcJx7f8k"
+      }
+    },
+    {
       "title": "How a website books injury clients",
       "cover": "/assets/videos/yt-kd9F_23Gkn8.jpg",
       "published": "2026-12-07",
