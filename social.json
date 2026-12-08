@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "How a website books injury clients",
+      "cover": "/assets/videos/yt-kd9F_23Gkn8.jpg",
+      "published": "2026-12-07",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/kd9F_23Gkn8"
+      }
+    },
+    {
       "title": "AI Agent or Workflow? Where AI Actually Goes in Your Business",
       "cover": "/assets/videos/yt-M4SxY_uVq8Q.jpg",
       "published": "2026-12-06",
