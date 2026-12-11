@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Let Your People Sell It for You",
+      "cover": "/assets/videos/yt-G8mAOQY3wqw.jpg",
+      "published": "2026-12-11",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/G8mAOQY3wqw"
+      }
+    },
+    {
       "title": "The AI workflow that calls every lead",
       "cover": "/assets/videos/yt-jk3Zvdyg8mo.jpg",
       "published": "2026-12-10",
