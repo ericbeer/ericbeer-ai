@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Stop Trying to Keep Up With AI",
+      "cover": "/assets/videos/yt-0NKXGDTK4SY.jpg",
+      "published": "2026-12-14",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/0NKXGDTK4SY"
+      }
+    },
+    {
       "title": "Two Prompts to Start Building With AI",
       "cover": "/assets/videos/yt-mVPE-u9fD_A.jpg",
       "published": "2026-12-13",
