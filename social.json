@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "95% Are Using AI Wrong",
+      "cover": "/assets/videos/yt-wcKWwqt2_4c.jpg",
+      "published": "2026-12-16",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/wcKWwqt2_4c"
+      }
+    },
+    {
       "title": "No Idea Where to Start With AI?",
       "cover": "/assets/videos/yt-MHB4S_rxddc.jpg",
       "published": "2026-12-15",
