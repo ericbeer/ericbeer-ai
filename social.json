@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Stop Renting Attention. Own the Network.",
+      "cover": "/assets/videos/yt-0GO6-xBkq0k.jpg",
+      "published": "2026-12-18",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/0GO6-xBkq0k"
+      }
+    },
+    {
       "title": "Remix What's Already Going Viral (With Claude)",
       "cover": "/assets/videos/yt-aXCFm5vQ5ME.jpg",
       "published": "2026-12-17",
