@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "You're the bottleneck.",
+      "cover": "/assets/videos/yt-U02N_Pgizb4.jpg",
+      "published": "2026-12-22",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/U02N_Pgizb4"
+      }
+    },
+    {
       "title": "Why AI gives you generic answers",
       "cover": "/assets/videos/yt-vn9b18MLPUc.jpg",
       "published": "2026-12-21",
