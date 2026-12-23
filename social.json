@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Build your own Jarvis",
+      "cover": "/assets/videos/yt-hPhSOLM2i50.jpg",
+      "published": "2026-12-23",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/hPhSOLM2i50"
+      }
+    },
+    {
       "title": "You're the bottleneck.",
       "cover": "/assets/videos/yt-U02N_Pgizb4.jpg",
       "published": "2026-12-22",
