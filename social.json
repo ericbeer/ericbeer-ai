@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Put your business inside Claude",
+      "cover": "/assets/videos/yt-hdKxnTJjYVk.jpg",
+      "published": "2026-12-24",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/hdKxnTJjYVk"
+      }
+    },
+    {
       "title": "Build your own Jarvis",
       "cover": "/assets/videos/yt-hPhSOLM2i50.jpg",
       "published": "2026-12-23",
