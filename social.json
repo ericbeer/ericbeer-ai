@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Claude still doesn't know who you are?",
+      "cover": "/assets/videos/yt-Z7iIVLijHfY.jpg",
+      "published": "2026-12-25",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/Z7iIVLijHfY"
+      }
+    },
+    {
       "title": "Put your business inside Claude",
       "cover": "/assets/videos/yt-hdKxnTJjYVk.jpg",
       "published": "2026-12-24",
