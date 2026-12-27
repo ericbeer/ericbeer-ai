@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Your AI org chart",
+      "cover": "/assets/videos/yt-S8pgHNRwY5M.jpg",
+      "published": "2026-12-27",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/S8pgHNRwY5M"
+      }
+    },
+    {
       "title": "Make AI do the thinking",
       "cover": "/assets/videos/yt-NcU8CH4swvo.jpg",
       "published": "2026-12-26",
