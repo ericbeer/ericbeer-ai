@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Your team emails you all day?",
+      "cover": "/assets/videos/yt-rn-arx01llg.jpg",
+      "published": "2026-12-28",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/rn-arx01llg"
+      }
+    },
+    {
       "title": "Your AI org chart",
       "cover": "/assets/videos/yt-S8pgHNRwY5M.jpg",
       "published": "2026-12-27",
