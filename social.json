@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "You never email your list?",
+      "cover": "/assets/videos/yt-PKM6SjI3IfE.jpg",
+      "published": "2026-12-29",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/PKM6SjI3IfE"
+      }
+    },
+    {
       "title": "Your team emails you all day?",
       "cover": "/assets/videos/yt-rn-arx01llg.jpg",
       "published": "2026-12-28",
