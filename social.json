@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Build your website with Claude",
+      "cover": "/assets/videos/yt-i7jLvm4QzEU.jpg",
+      "published": "2026-12-30",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/i7jLvm4QzEU"
+      }
+    },
+    {
       "title": "You never email your list?",
       "cover": "/assets/videos/yt-PKM6SjI3IfE.jpg",
       "published": "2026-12-29",
