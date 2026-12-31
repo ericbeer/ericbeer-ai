@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "A video gets a comment. Then what?",
+      "cover": "/assets/videos/yt-3WrIIwl6Dd4.jpg",
+      "published": "2026-12-31",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/3WrIIwl6Dd4"
+      }
+    },
+    {
       "title": "Build your website with Claude",
       "cover": "/assets/videos/yt-i7jLvm4QzEU.jpg",
       "published": "2026-12-30",
