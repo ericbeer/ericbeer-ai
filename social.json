@@ -18,6 +18,14 @@
   ],
   "videos": [
     {
+      "title": "Turn what you're good at into income",
+      "cover": "/assets/videos/yt-oG_MmmYGCyQ.jpg",
+      "published": "2027-01-02",
+      "links": {
+        "YouTube": "https://www.youtube.com/shorts/oG_MmmYGCyQ"
+      }
+    },
+    {
       "title": "Your home address is one search away",
       "cover": "/assets/videos/yt-9grCIxQEcKc.jpg",
       "published": "2027-01-01",
